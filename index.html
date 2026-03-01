@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="TerraceIQ - AI-powered smart gardening system for beautiful and productive terrace gardens. Get personalized crop recommendations, watering alerts, and more.">
+    <title>TerraceIQ - Smart Terrace Gardening with AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <img src="logo.png" alt="">
+                </div>
+                <span class="logo-text"><span class="logo-highlight">Terrace</span>IQ</span>
+            </a>
+
+           <!-- Navigation Links -->
+<ul class="nav-links" id="navLinks" style="list-style: none; padding: 0; margin: 0;">
+    <li><a href="#home" class="nav-link active">Home</a></li>
+
+    <!-- FEATURES DROPDOWN -->
+    <li class="dropdown">
+        <a href="#features" class="nav-link dropdown-toggle">
+            Features
+            <svg class="dropdown-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+        </a>
+
+        <div class="dropdown-menu">
+            <a href="terrce_analysis.html" class="dropdown-item">Smart Terrace AI</a>
+
+            <a href="weather.html" class="dropdown-item">Weather Smart Watering</a>
+
+            <a href="plant-care-calendar.html" class="dropdown-item">Plant Care Planner</a>
+
+            <a href="#soil-fertilizing" class="dropdown-item">Soil Fertilizing Guide</a>
+
+            <a href="terracemarket.html" class="dropdown-item">Terrace Market</a>
+        </div>
+    </li>
+
+    
+
+
+            </li>
+                <li ><a href="#about" class="nav-link">About Us</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- Login Button -->
+            <div class="nav-actions">
+                <button class="btn btn-login">Log In</button>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+<video class="hero-video" autoplay muted loop playsinline>
+    <source src="plantvido.mp4" type="video/mp4">
+</video>
+        <div class="hero-bg">
+            <div class="hero-gradient"></div>
+            <div class="floating-leaves">
+                <div class="leaf leaf-1">🌿</div>
+                <div class="leaf leaf-2">🍃</div>
+                <div class="leaf leaf-3">🌱</div>
+                <div class="leaf leaf-4">🌿</div>
+                <div class="leaf leaf-5">🍀</div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">✨</span>
+                    <span>AI-Powered Smart Gardening</span>
+                </div>
+                <h1 class="hero-title">
+                    Transform Your Terrace Into a
+                    <span class="gradient-text">Thriving Garden</span>
+                </h1>
+                <p class="hero-description">
+                    TerraceIQ uses artificial intelligence to analyze your space, recommend the perfect crops,
+                    and guide you through every step of your gardening journey. From seedling to harvest,
+                    we make terrace gardening simple, sustainable, and rewarding.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-hero-primary">
+                        <span>Start Growing Today</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-hero-secondary">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5,3 19,12 5,21" />
+                        </svg>
+                        <span>Watch Demo</span>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Happy Gardeners</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Crop Varieties</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+    <!-- 
+            
+<div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <div class="hero-image-bg"></div>
+                    <div class="hero-mockup">
+                        <div class="mockup-header">
+                            <div class="mockup-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="mockup-title">TerraceIQ Dashboard</span>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-sidebar">
+                                <div class="sidebar-item active"></div>
+                                <div class="sidebar-item"></div>
+                                <div class="sidebar-item"></div>
+                                <div class="sidebar-item"></div>
+                            </div>
+                            <div class="mockup-main">
+                                <div class="mockup-card large">
+                                    <div class="card-icon">🌱</div>
+                                    <div class="card-text">
+                                        <div class="text-line"></div>
+                                        <div class="text-line short"></div>
+                                    </div>
+                                </div>
+                                <div class="mockup-grid">
+                                    <div class="mockup-card small">
+                                        <div class="mini-icon">💧</div>
+                                        <div class="mini-bar"></div>
+                                    </div>
+                                    <div class="mockup-card small">
+                                        <div class="mini-icon">☀️</div>
+                                        <div class="mini-bar"></div>
+                                    </div>
+                                    <div class="mockup-card small">
+                                        <div class="mini-icon">🌡️</div>
+                                        <div class="mini-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-card card-1">
+                        <div class="floating-icon">🌱</div>
+                        <div class="floating-text">
+                            <span class="floating-title">Tomatoes Ready!</span>
+                            <span class="floating-desc">Harvest in 3 days</span>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="floating-icon">💧</div>
+                        <div class="floating-text">
+                            <span class="floating-title">Water Alert</span>
+                            <span class="floating-desc">Plants need water today</span>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+
+
+
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
+                    fill="white" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Simple Process</span>
+                <h2 class="section-title">How TerraceIQ Works</h2>
+                <p class="section-description">Get started with smart terrace gardening in just three easy steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <rect x="8" y="12" width="48" height="40" rx="4" stroke="currentColor" stroke-width="2" />
+                            <circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="2" />
+                            <circle cx="32" cy="32" r="4" fill="currentColor" />
+                            <rect x="48" y="16" width="4" height="4" rx="1" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Upload & Analyze</h3>
+                    <p class="step-description">Take a photo of your terrace and enter basic details. Our AI analyzes
+                        sunlight, space, and conditions.</p>
+                </div>
+                <div class="step-connector">
+                    <svg viewBox="0 0 100 20" fill="none">
+                        <path d="M0 10 H90 M80 5 L95 10 L80 15" stroke="currentColor" stroke-width="2"
+                            stroke-dasharray="5,5" />
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <path d="M32 8 C32 8 16 20 16 36 C16 48 24 56 32 56 C40 56 48 48 48 36 C48 20 32 8 32 8Z"
+                                stroke="currentColor" stroke-width="2" />
+                            <path d="M32 24 L32 44" stroke="currentColor" stroke-width="2" />
+                            <path d="M24 36 L40 36" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Get Recommendations</h3>
+                    <p class="step-description">Receive personalized crop suggestions, optimal layouts, and seasonal
+                        planting guides tailored to your space.</p>
+                </div>
+                <div class="step-connector">
+                    <svg viewBox="0 0 100 20" fill="none">
+                        <path d="M0 10 H90 M80 5 L95 10 L80 15" stroke="currentColor" stroke-width="2"
+                            stroke-dasharray="5,5" />
+                    </svg>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <rect x="8" y="12" width="48" height="44" rx="4" stroke="currentColor" stroke-width="2" />
+                            <path d="M8 24 H56" stroke="currentColor" stroke-width="2" />
+                            <rect x="16" y="16" width="8" height="4" rx="1" fill="currentColor" />
+                            <rect x="40" y="16" width="8" height="4" rx="1" fill="currentColor" />
+                            <path d="M20 36 L28 44 L44 28" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Grow & Thrive</h3>
+                    <p class="step-description">Follow smart watering alerts, care calendars, and expert tips. Watch
+                        your garden flourish!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Powerful Features</span>
+                <h2 class="section-title">Everything You Need to Grow</h2>
+                <p class="section-description">Discover the smart tools that make terrace gardening effortless and
+                    productive</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card featured" id="ai-analysis">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2" />
+                                <path
+                                    d="M24 12 C24 12 14 18 14 28 C14 34 19 40 24 40 C29 40 34 34 34 28 C34 18 24 12 24 12Z"
+                                    fill="currentColor" opacity="0.2" />
+                                <path d="M24 18 L24 32 M18 25 L30 25" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">AI-Powered Analysis</h3>
+                    <p class="feature-description">Upload your terrace photo and let our AI analyze sunlight patterns,
+                        available space, and environmental conditions to give you the perfect gardening plan.</p>
+                    <ul class="feature-list">
+                        <li>Sunlight exposure analysis</li>
+                        <li>Space optimization suggestions</li>
+                        <li>Climate-based recommendations</li>
+                    </ul>
+                </div>
+                <div class="feature-card" id="weather-alerts">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path
+                                    d="M24 4 L24 8 M40 24 L44 24 M4 24 L8 24 M36.5 11.5 L33.5 14.5 M11.5 11.5 L14.5 14.5"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2" />
+                                <path
+                                    d="M20 44 C20 40 16 40 16 36 C16 32 20 28 24 28 C28 28 32 32 32 36 C32 40 28 40 28 44"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Weather-Based Watering</h3>
+                    <p class="feature-description">Smart irrigation alerts based on real-time weather data. Know exactly
+                        when and how much to water your plants.</p>
+                </div>
+                <div class="feature-card" id="plant-calendar">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <rect x="6" y="10" width="36" height="32" rx="4" stroke="currentColor"
+                                    stroke-width="2" />
+                                <path d="M6 20 H42" stroke="currentColor" stroke-width="2" />
+                                <path d="M16 6 L16 14 M32 6 L32 14" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <circle cx="16" cy="28" r="3" fill="currentColor" />
+                                <circle cx="24" cy="28" r="3" fill="currentColor" />
+                                <circle cx="32" cy="28" r="3" fill="currentColor" />
+                                <circle cx="16" cy="36" r="3" fill="currentColor" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Plant Care Calendar</h3>
+                    <p class="feature-description">Monthly guides for sowing, watering, fertilizing, pruning, and
+                        harvesting. Never miss an important gardening task.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M12 8 C12 8 8 16 8 24 C8 32 12 40 24 44 C36 40 40 32 40 24 C40 16 36 8 36 8"
+                                    stroke="currentColor" stroke-width="2" />
+                                <path d="M24 16 L24 28 M20 24 L28 24" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <path d="M16 36 L32 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Seasonal Crop Guide</h3>
+                    <p class="feature-description">Know exactly what to plant each season. Get recommendations based on
+                        your location's climate and weather patterns.</p>
+                </div>
+                <div class="feature-card" id="shop">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M8 16 L12 8 H36 L40 16" stroke="currentColor" stroke-width="2" />
+                                <rect x="8" y="16" width="32" height="24" rx="2" stroke="currentColor"
+                                    stroke-width="2" />
+                                <path d="M18 16 L18 24 C18 28 24 28 24 24 C24 28 30 28 30 24 L30 16"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Garden Shop</h3>
+                    <p class="feature-description">One-stop shop for seeds, fertilizers, pots, tools, and all gardening
+                        supplies delivered to your doorstep.</p>
+                </div>
+                <div class="feature-card" id="marketplace">
+                    <div class="feature-icon-wrapper">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="20" r="12" stroke="currentColor" stroke-width="2" />
+                                <path d="M24 14 L24 20 L28 24" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <path d="M12 36 L16 32 M36 36 L32 32" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <rect x="14" y="36" width="20" height="8" rx="2" stroke="currentColor"
+                                    stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Sell Your Harvest</h3>
+                    <p class="feature-description">Turn your hobby into income! List and sell your fresh, home-grown
+                        vegetables and fruits on our marketplace.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <div class="benefits-wrapper">
+                <div class="benefits-content">
+                    <span class="section-badge">Why Choose Us</span>
+                    <h2 class="section-title">Gardening Made Smarter, Not Harder</h2>
+                    <p class="benefits-description">
+                        Whether you're a complete beginner or an experienced gardener, TerraceIQ provides the
+                        intelligence
+                        and guidance you need to create a thriving terrace garden.
+                    </p>
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div class="benefit-text">
+                                <h4>Reduce Water Wastage</h4>
+                                <p>Smart alerts prevent overwatering and save up to 40% water</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div class="benefit-text">
+                                <h4>Maximize Yield</h4>
+                                <p>Optimized layouts ensure proper spacing and better growth</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div class="benefit-text">
+                                <h4>Save Time</h4>
+                                <p>Automated reminders and calendars keep you on track</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">✓</div>
+                            <div class="benefit-text">
+                                <h4>Earn from Your Garden</h4>
+                                <p>Sell surplus produce and turn gardening into income</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-hero-primary">
+                        <span>Start Your Garden Journey</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="benefits-visual">
+                    <div class="benefits-image">
+                        <div class="image-card">
+                            <div class="plant-illustration">
+                                <div class="pot"></div>
+                                <div class="plant-stem"></div>
+                                <div class="plant-leaf left"></div>
+                                <div class="plant-leaf right"></div>
+                                <div class="plant-leaf top"></div>
+                            </div>
+                        </div>
+                        <div class="stat-bubble bubble-1">
+                            <span class="bubble-number">40%</span>
+                            <span class="bubble-text">Water Saved</span>
+                        </div>
+                        <div class="stat-bubble bubble-2">
+                            <span class="bubble-number">3x</span>
+                            <span class="bubble-text">Better Yield</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA Section -->
+    <!-- <section class="cta" id="contact">
+        <div class="cta-bg">
+            <div class="cta-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Transform Your Terrace?</h2>
+                <p class="cta-description">Join thousands of happy gardeners who are growing fresh, organic produce
+                    right at home. Start your smart gardening journey today!</p>
+                <div class="cta-form">
+                    <input type="email" class="cta-input" placeholder="Enter your email address">
+                    <button class="btn btn-cta">Get Started Free</button>
+                </div>
+                <p class="cta-note">🌱 Free to start • No credit card required • Cancel anytime</p>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- About Section -->
+    <!-- <section class="about" id="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-content">
+                    <span class="section-badge">About TerraceIQ</span>
+                    <h2 class="section-title">Making Gardening Accessible to Everyone</h2>
+                    <p class="about-text">
+                        TerraceIQ was born from a simple idea: everyone should be able to grow their own food, 
+                        regardless of experience or space limitations. Our AI-powered platform combines cutting-edge 
+                        technology with sustainable gardening practices to help urban dwellers create thriving gardens 
+                        on their terraces and balconies.
+                    </p>
+                    <p class="about-text">
+                        We believe in a future where every terrace is a green oasis, contributing to food security, 
+                        environmental sustainability, and personal well-being. Join us in this green revolution!
+                    </p>
+                    <div class="about-values">
+                        <div class="value-item">
+                            <div class="value-icon">🌍</div>
+                            <span>Sustainable</span>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">🤖</div>
+                            <span>AI-Powered</span>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">👥</div>
+                            <span>Community-Driven</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="about-stat-card">
+                        <span class="about-stat-number">10,000+</span>
+                        <span class="about-stat-label">Active Gardeners</span>
+                    </div>
+                    <div class="about-stat-card">
+                        <span class="about-stat-number">50,000+</span>
+                        <span class="about-stat-label">Plants Grown</span>
+                    </div>
+                    <div class="about-stat-card">
+                        <span class="about-stat-number">100+</span>
+                        <span class="about-stat-label">Cities Covered</span>
+                    </div>
+                    <div class="about-stat-card">
+                        <span class="about-stat-number">4.9★</span>
+                        <span class="about-stat-label">User Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" />
+                                <path
+                                    d="M20 8 C20 8 12 14 12 22 C12 26 16 30 20 30 C24 30 28 26 28 22 C28 14 20 8 20 8Z"
+                                    fill="currentColor" />
+                                <path d="M20 14 L20 24 M16 20 L24 20" stroke="white" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="logo-text">Terrace<span class="logo-highlight">IQ</span></span>
+                    </a>
+                    <p class="footer-description">AI-powered smart gardening for everyone. Transform your terrace into a
+                        thriving garden.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                                <polygon fill="white" points="9.75,15.02 15.5,11.75 9.75,8.48" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How it Works</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get gardening tips and updates in your inbox.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" class="newsletter-input">
+                        <button type="submit" class="newsletter-btn">→</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 TerraceIQ. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

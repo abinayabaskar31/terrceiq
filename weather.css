@@ -1,0 +1,147 @@
+/* ===============================
+   WEATHER SECTION
+================================ */
+
+.weather-section {
+    position: relative;
+    min-height: 100vh;
+    background: url("https://d3hid44mqnfbhw.cloudfront.net/precisagms/wp-content/uploads/2017/11/Soybean-Field-Photo-Barbara-Eckstein.jpg")
+    no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.weather-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* Container */
+.weather-container {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    width: 100%;
+    text-align: center;
+    color: white;
+}
+
+.weather-container h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 16px;
+    margin-bottom: 35px;
+    opacity: 0.9;
+}
+
+/* Glass Box */
+.weather-box {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* Input */
+.weather-box input {
+    width: 65%;
+      max-width: 400px;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+/* Button */
+.weather-box button {
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(45deg, #00c6ff, #3a91fa);
+    color: white;
+    transition: 0.3s;
+}
+
+.weather-box button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,114,255,0.6);
+}
+
+/* Result Grid */
+.weather-result {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+}
+
+/* Cards */
+.weather-card {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    padding: 18px;
+    border-radius: 14px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+
+    /* ADD THIS LINE */
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.weather-card:hover {
+    transform: translateY(-6px);
+    background: rgba(133, 252, 13, 0.544);
+}
+
+.weather-card h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    opacity: 0.85;
+}
+
+.weather-card p {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Advice Special Card */
+.advice-card {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #57c230, #489328);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .weather-box input,
+    .weather-box button {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .advice-card {
+        grid-column: span 1;
+    }
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

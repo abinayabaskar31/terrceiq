@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Smart Watering</title>
+    <link rel="stylesheet" href="weather.css">
+</head>
+<body>
+
+<section class="weather-section">
+
+    <div class="weather-overlay"></div>
+
+    <div class="weather-container">
+        <h2>🌦 Weather Smart Watering</h2>
+
+        <p class="subtitle">
+            Accurate real-time weather intelligence with optimized irrigation 
+            recommendations for smarter water management.
+        </p>
+
+        <div class="weather-box">
+            <input type="text" id="cityInput" placeholder="Enter your city">
+            <button onclick="getWeather()">Check Weather</button>
+
+            <!-- WEATHER RESULT AREA -->
+            <div class="weather-result" id="weatherResult">
+
+                <!-- Sample Static Example (You can remove this later) -->
+                <div class="weather-card">
+                    <h4>City</h4>
+                    <p>Ooty</p>
+                </div>
+
+                <div class="weather-card">
+                    <h4>Temperature</h4>
+                    <p>12.32 °C</p>
+                </div>
+
+                <div class="weather-card">
+                    <h4>Humidity</h4>
+                    <p>74%</p>
+                </div>
+
+                <div class="weather-card">
+                    <h4>Condition</h4>
+                    <p>Clouds</p>
+                </div>
+
+                <div class="weather-card advice-card">
+                    <h4>Smart Watering Advice</h4>
+                    <p>🌤 Cool weather. Light watering is enough</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

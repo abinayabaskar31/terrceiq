@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Terrace Sunlight Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!--
+  📁 FOLDER STRUCTURE:
+  project/
+  ├── terrace-sunlight-analysis.html
+  ├── plant-care-calendar.html
+  ├── terracemarket.html
+  └── images/
+      ├── terrace1.jpg .. terrace5.jpg
+      └── analysis1.jpg .. analysis5.jpg
+-->
+<style>
+:root{
+  --g50:#f0fdf4;--g100:#dcfce7;--g200:#bbf7d0;--g400:#4ade80;
+  --g500:#22c55e;--g600:#16a34a;--g700:#15803d;--g800:#166534;
+  --red:#ef4444;--orange:#f97316;--yellow:#eab308;
+  --gray100:#f4f4f5;--gray200:#e4e4e7;--gray400:#a1a1aa;
+  --gray600:#52525b;--gray800:#27272a;
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--gray800);min-height:100vh;}
+
+/* HEADER */
+header{background:var(--g700);color:white;padding:0 2rem;display:flex;align-items:center;
+  justify-content:space-between;height:68px;position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 16px rgba(22,101,52,0.3);}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;display:flex;align-items:center;gap:8px;}
+.logo span{color:var(--g400);}
+nav{display:flex;gap:0.25rem;}
+nav a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:0.85rem;font-weight:500;
+  padding:0.4rem 0.9rem;border-radius:8px;transition:all 0.2s;}
+nav a:hover{background:rgba(255,255,255,0.15);}
+nav a.active{background:rgba(255,255,255,0.2);color:white;}
+
+/* BACKEND SECTION */
+.backend-section{background:linear-gradient(160deg,#0f2017,#14532d 50%,#166534);
+  color:white;padding:3rem 0 2.5rem;position:relative;overflow:hidden;}
+.backend-section::before{content:'';position:absolute;top:-80px;right:-80px;
+  width:350px;height:350px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,222,128,0.12),transparent 70%);pointer-events:none;}
+.container{max-width:1280px;margin:0 auto;padding:0 1.5rem;}
+.ttag{background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);color:var(--g400);border-radius:4px;padding:0.12rem 0.45rem;font-size:0.63rem;font-weight:600;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--g50),white 60%);padding:2.5rem 2rem 2rem;text-align:center;border-bottom:2px solid var(--g100);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--g700);line-height:1.2;margin-bottom:0.65rem;}
+.hero p{color:var(--gray600);font-size:1rem;max-width:520px;margin:0 auto 1.25rem;}
+.hero-badges{display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap;}
+.badge{background:white;border:1.5px solid var(--g200);color:var(--g700);padding:0.28rem 0.85rem;border-radius:20px;font-size:0.8rem;font-weight:500;}
+
+/* SECTION */
+.terrace-section{padding:2.5rem 0;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--g700);margin-bottom:0.3rem;}
+.section-sub{color:var(--gray600);font-size:0.88rem;margin-bottom:1.25rem;}
+
+/* TERRACE GRID */
+.terrace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.1rem;margin-bottom:1.5rem;}
+.tcard{border:2.5px solid var(--gray200);border-radius:13px;overflow:hidden;cursor:pointer;
+  transition:all 0.25s;background:var(--gray100);position:relative;}
+.tcard:hover{border-color:var(--g400);transform:translateY(-3px);box-shadow:var(--shadow);}
+.tcard.selected{border-color:var(--g600);box-shadow:0 0 0 3px rgba(22,163,74,0.2),var(--shadow);}
+.tcard.selected::after{content:'✓';position:absolute;top:7px;right:7px;background:var(--g600);
+  color:white;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;}
+.tim{width:100%;height:140px;overflow:hidden;position:relative;background:linear-gradient(135deg,#d1fae5,#bbf7d0);
+  display:flex;align-items:center;justify-content:center;}
+.tim img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;top:0;left:0;}
+.tph{font-size:2.8rem;opacity:0.4;z-index:1;}
+.tinf{padding:0.65rem 0.9rem;background:white;}
+.tinf h3{font-size:0.9rem;font-weight:600;color:var(--g800);margin-bottom:0.28rem;}
+.tzones{display:flex;gap:4px;}
+.zdot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+/* ANALYSIS PANEL */
+.ap{display:none;gap:1.25rem;margin-top:1rem;animation:fadein 0.4s ease;}
+.ap.visible{display:flex;}
+@keyframes fadein{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.amain{flex:1;min-width:0;}
+.sprev{background:var(--gray100);border-radius:14px;overflow:hidden;border:2px solid var(--g200);margin-bottom:0.9rem;}
+.sprev-hdr{padding:0.65rem 1.1rem;background:var(--g700);color:white;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;font-size:0.9rem;}
+.prev-img{width:100%;height:260px;object-fit:cover;display:block;}
+.prev-ph{width:100%;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.6rem;background:linear-gradient(135deg,#f0fdf4,#dcfce7);}
+.prev-ph .bi{font-size:3.5rem;opacity:0.3;}
+.prev-ph p{color:var(--gray400);font-size:0.82rem;font-weight:500;text-align:center;padding:0 1rem;}
+.prev-ph .hint{font-size:0.73rem;color:var(--g600);background:var(--g50);padding:0.3rem 0.8rem;
+  border-radius:18px;border:1px dashed #86efac;font-family:monospace;}
+.abtn{background:var(--g600);color:white;border:none;padding:0.8rem 1.8rem;border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;
+  transition:all 0.2s;display:flex;align-items:center;gap:7px;margin-bottom:0.9rem;}
+.abtn:hover{background:var(--g700);transform:translateY(-1px);box-shadow:0 4px 14px rgba(22,101,52,0.3);}
+.ares{display:none;border-radius:14px;overflow:hidden;border:2px solid var(--g200);animation:fadein 0.4s ease;}
+.ares.visible{display:block;}
+.ares-hdr{padding:0.65rem 1.1rem;background:var(--g600);color:white;font-weight:600;display:flex;align-items:center;justify-content:space-between;font-size:0.88rem;}
+.ares-body{position:relative;}
+.ares-body img{width:100%;display:block;min-height:260px;object-fit:cover;}
+.acanvas{width:100%;height:260px;display:block;}
+.amiss{padding:0.5rem 1rem;background:var(--g50);border-top:1px solid var(--g200);font-size:0.75rem;color:var(--g700);font-family:monospace;}
+
+/* SUNLIGHT PANEL */
+.spanel{width:185px;flex-shrink:0;}
+.spanel h4{font-weight:600;color:var(--g700);margin-bottom:0.9rem;font-size:0.88rem;text-transform:uppercase;letter-spacing:0.5px;}
+.sbtn{width:100%;border:none;border-radius:11px;padding:0.8rem 0.9rem;margin-bottom:0.65rem;
+  cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;
+  display:flex;align-items:center;gap:9px;transition:all 0.25s;}
+.sbtn .dot{width:16px;height:16px;border-radius:50%;flex-shrink:0;}
+.sbtn.red{background:#fef2f2;color:#b91c1c;border:2px solid #fecaca;}
+.sbtn.red .dot{background:var(--red);}
+.sbtn.red.active{border-color:var(--red);box-shadow:0 3px 12px rgba(239,68,68,0.22);}
+.sbtn.orange{background:#fff7ed;color:#c2410c;border:2px solid #fed7aa;}
+.sbtn.orange .dot{background:var(--orange);}
+.sbtn.orange.active{border-color:var(--orange);box-shadow:0 3px 12px rgba(249,115,22,0.22);}
+.sbtn.yellow{background:#fefce8;color:#a16207;border:2px solid #fef08a;}
+.sbtn.yellow .dot{background:var(--yellow);}
+.sbtn.yellow.active{border-color:var(--yellow);box-shadow:0 3px 12px rgba(234,179,8,0.22);}
+.sbtn.faded{opacity:0.28;pointer-events:none;}
+.sbl{display:flex;flex-direction:column;align-items:flex-start;}
+.sbl strong{font-size:0.8rem;}
+.sbl span{font-size:0.68rem;font-weight:400;opacity:0.72;}
+.zguide{margin-top:0.9rem;padding:0.65rem;background:var(--g50);border-radius:9px;border:1px solid var(--g200);}
+.zguide p:first-child{font-size:0.7rem;color:var(--g600);font-weight:600;margin-bottom:0.28rem;}
+.zguide p:last-child{font-size:0.68rem;color:var(--gray600);line-height:1.5;}
+
+/* PLANT LIST SECTION */
+.plant-sec{padding:2rem 0;border-top:2px solid var(--g100);}
+.plant-sec h2{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--g700);margin-bottom:0.4rem;}
+.plant-sec-sub{font-size:0.85rem;color:var(--gray600);margin-bottom:1.25rem;}
+.pcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem;}
+.pcat{background:white;border:1.5px solid var(--g200);border-radius:13px;overflow:hidden;box-shadow:var(--shadow);}
+.pcat-hdr{padding:0.65rem 0.9rem;color:white;font-weight:600;font-size:0.85rem;display:flex;align-items:center;gap:7px;}
+.plist{padding:0.4rem;list-style:none;}
+.plist li{padding:0.45rem 0.7rem;border-radius:7px;cursor:pointer;font-size:0.84rem;font-weight:500;
+  transition:all 0.2s;display:flex;align-items:center;justify-content:space-between;gap:7px;color:#374151;
+  border:1.5px solid transparent;}
+.plist li:hover{background:var(--g50);color:var(--g700);}
+.plist li.selected-plant{background:var(--g100);color:var(--g700);border-color:var(--g400);}
+.plist li .pname{display:flex;align-items:center;gap:6px;}
+.plist li .pname::before{content:'🌿';font-size:0.8rem;}
+.plist li .pcheck{width:18px;height:18px;border-radius:4px;background:var(--g500);color:white;
+  display:none;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;flex-shrink:0;}
+.plist li.selected-plant .pcheck{display:flex;}
+
+/* SELECTED PLANTS BAR */
+.sel-bar{display:none;position:sticky;bottom:0;left:0;right:0;z-index:150;
+  background:white;border-top:2px solid var(--g200);padding:0.9rem 1.5rem;
+  box-shadow:0 -4px 20px rgba(0,0,0,0.1);}
+.sel-bar.visible{display:block;}
+.sel-bar-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.sel-bar-left{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;}
+.sel-bar-label{font-weight:600;color:var(--g700);font-size:0.9rem;white-space:nowrap;}
+.sel-tags{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.sel-tag{background:var(--g100);border:1px solid var(--g400);color:var(--g700);
+  padding:0.25rem 0.7rem;border-radius:20px;font-size:0.76rem;font-weight:600;
+  display:flex;align-items:center;gap:4px;}
+.sel-tag button{background:none;border:none;color:var(--g600);cursor:pointer;font-size:0.85rem;line-height:1;padding:0;}
+.sel-bar-actions{display:flex;gap:0.65rem;flex-shrink:0;}
+.btn-calendar{background:var(--g600);color:white;border:none;padding:0.65rem 1.4rem;
+  border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;}
+.btn-calendar:hover{background:var(--g700);transform:translateY(-1px);}
+.btn-market{background:white;color:var(--g700);border:2px solid var(--g600);padding:0.63rem 1.4rem;
+  border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px;}
+.btn-market:hover{background:var(--g50);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;
+  align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(4px);}
+.modal-overlay.visible{display:flex;}
+.modal-card{background:white;border-radius:18px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:slideup 0.3s ease;}
+@keyframes slideup{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.mc-hdr{background:var(--g700);padding:1.35rem;color:white;position:relative;border-radius:18px 18px 0 0;display:flex;align-items:center;gap:0.9rem;}
+.mc-icon{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;
+  align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;border:2px solid rgba(255,255,255,0.35);}
+.mc-title h2{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:0.2rem;}
+.mc-title .suntag{display:inline-block;background:rgba(255,255,255,0.2);border-radius:18px;padding:0.18rem 0.65rem;font-size:0.74rem;font-weight:500;}
+.mc-close{position:absolute;top:0.9rem;right:0.9rem;background:rgba(255,255,255,0.2);border:none;color:white;
+  width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.mc-close:hover{background:rgba(255,255,255,0.35);}
+.mc-body{padding:1.1rem;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-bottom:1.1rem;}
+.iitem{background:var(--g50);border:1px solid var(--g200);border-radius:9px;padding:0.65rem;}
+.iitem .ilabel{font-size:0.68rem;color:var(--g600);font-weight:600;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.2rem;}
+.iitem .ival{font-size:0.84rem;font-weight:600;color:var(--gray800);}
+.phase-chart{margin:0.9rem 0;}
+.phase-chart h4{font-weight:600;color:var(--g700);font-size:0.86rem;margin-bottom:0.65rem;}
+.phases{display:flex;gap:3px;align-items:flex-end;}
+.phi{flex:1;text-align:center;}
+.phi span{font-size:0.62rem;color:var(--gray600);display:block;margin-top:3px;}
+.mc-actions{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-top:1rem;}
+.btn-sel-plant{background:var(--g600);color:white;border:none;padding:0.75rem;border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;
+  display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-sel-plant:hover{background:var(--g700);transform:translateY(-1px);}
+.btn-sel-plant.deselect{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;}
+.btn-sel-plant.deselect:hover{background:#fee2e2;}
+.btn-buy-plant{background:white;color:var(--g700);border:2px solid var(--g600);padding:0.73rem;
+  border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;
+  cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;}
+.btn-buy-plant:hover{background:var(--g50);}
+
+/* FOOTER */
+footer{background:var(--g800);color:rgba(255,255,255,0.65);text-align:center;padding:1.25rem;font-size:0.82rem;margin-top:3rem;}
+footer span{color:var(--g400);}
+footer a{color:var(--g400);text-decoration:none;}
+
+/* TOAST */
+#toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--g700);color:white;padding:0.65rem 1.4rem;border-radius:28px;font-size:0.85rem;
+  font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,0.2);z-index:9999;opacity:0;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.hidden{display:none!important;}
+@media(max-width:768px){
+  .ap.visible{flex-direction:column;}
+  .spanel{width:100%;display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .spanel h4,.zguide{width:100%;}
+  .sbtn{margin-bottom:0;flex:1;min-width:100px;}
+  nav a span{display:none;}
+  .info-grid{grid-template-columns:1fr;}
+  .mc-actions{grid-template-columns:1fr;}
+}
+@media(max-width:500px){
+  .terrace-grid{grid-template-columns:1fr 1fr;}
+  .tools-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌿 <span>Terra</span>Sun</div>
+  <nav>
+    <a href="terrce_analysis.html" class="active">🏠 <span>Analyzer</span></a>
+    <a href="plalnt_calander.html">📅 <span>Care Calendar</span></a>
+    <a href="terraceg.html">🛒 <span>Market</span></a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Smart Terrace<br>Sunlight Analysis</h1>
+  <p>Select your terrace → Analyze zones → Pick your plants → Get a personalized care calendar</p>
+  <div class="hero-badges">
+    <span class="badge">☀ Zone Detection</span>
+    <span class="badge"> Tamil Nadu Climate</span>
+    <span class="badge"> 35°C–40°C</span>
+    <span class="badge">📅 Care Calendar</span>
+    <span class="badge">🛒 Terrace Market</span>
+  </div>
+</div>
+
+<main class="container">
+  <section class="terrace-section">
+    <h2 class="section-title">Step 1 — Select Your Terrace</h2>
+    <p class="section-sub">Click a terrace to see its sunlight zones</p>
+    <div class="terrace-grid" id="terraceGrid"></div>
+
+    <!-- ANALYSIS PANEL -->
+    <div class="ap" id="analysisPanel">
+      <div class="amain">
+        <div class="sprev">
+          <div class="sprev-hdr">
+            <span id="selTitle">Terrace</span>
+            <span style="font-size:0.75rem;opacity:0.8" id="selZoneInfo"></span>
+          </div>
+          <div id="previewBody">
+            <div class="prev-ph"><div class="bi">🏠</div><p>Select a terrace above</p></div>
+          </div>
+        </div>
+        <button class="abtn" onclick="runAnalysis()">🔍 Step 2 — Analyze Sunlight Zones</button>
+        <div class="ares" id="analysisResult">
+          <div class="ares-hdr">
+            <span>📊 Sunlight Zone Map</span>
+            <span id="aLabel" style="font-size:0.76rem;opacity:0.85;"></span>
+          </div>
+          <div class="ares-body" id="aBody"></div>
+          <div class="amiss hidden" id="aMiss"></div>
+        </div>
+      </div>
+
+      <div class="spanel">
+        <h4>☀ Zone Buttons</h4>
+        <button class="sbtn red faded" id="btnRed" onclick="showPlants('red')">
+          <div class="dot"></div><div class="sbl"><strong>Red Zone</strong><span>High Sunlight</span></div>
+        </button>
+        <button class="sbtn orange faded" id="btnOrange" onclick="showPlants('orange')">
+          <div class="dot"></div><div class="sbl"><strong>Orange Zone</strong><span>Medium Sunlight</span></div>
+        </button>
+        <button class="sbtn yellow faded" id="btnYellow" onclick="showPlants('yellow')">
+          <div class="dot"></div><div class="sbl"><strong>Yellow Zone</strong><span>Low Sunlight</span></div>
+        </button>
+        <div class="zguide">
+          <p>ℹ Step 3</p>
+          <p>Click a zone button → select plants you want to grow → get your care calendar!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANT SELECTION SECTION -->
+  <section class="plant-sec hidden" id="plantSec">
+    <h2 id="plantSecTitle"> Step 3 — Select Your Plants</h2>
+    <p class="plant-sec-sub" id="plantSecSub">Click on plants you want to grow. Selected plants will appear at the bottom. Then click "Get Care Calendar".</p>
+    <div class="pcats" id="pcats"></div>
+  </section>
+</main>
+
+<!-- SELECTED PLANTS STICKY BAR -->
+<div class="sel-bar" id="selBar">
+  <div class="sel-bar-inner">
+    <div class="sel-bar-left">
+      <span class="sel-bar-label"> Selected (<span id="selCount">0</span>):</span>
+      <div class="sel-tags" id="selTags"></div>
+    </div>
+    <div class="sel-bar-actions">
+      <button class="btn-market" onclick="goMarket()">🛒 Buy Seeds & Products</button>
+      <button class="btn-calendar" onclick="goCalendar()">📅 Get Care Calendar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PLANT DETAIL MODAL -->
+<div class="modal-overlay" id="plantModal">
+  <div class="modal-card" id="plantCard"></div>
+</div>
+
+<div id="toast"></div>
+
+<footer>
+  🌿 TerraSun Analyzer &nbsp;|&nbsp; <span>Tamil Nadu Terrace Farming</span> &nbsp;|&nbsp;
+  <a href="plant-care-calendar.html">📅 Care Calendar</a> &nbsp;|&nbsp;
+  <a href="terracemarket.html">🛒 Market</a>
+</footer>
+
+<script>
+/* ================================================================
+   IMAGE PATHS — Edit these to match your files
+   ================================================================
+   images/terrace1.jpg  → card thumbnail
+   images/analysis1.jpg → shown after Analyze button
+   ================================================================ */
+const TERRACES=[
+  {id:1,name:"Terrace 1",zones:["red"],img:"images/terrace1.jpeg",analysisImg:"images/analysis1.jpeg"},
+  {id:2,name:"Terrace 2",icon:"",zones:["red","orange","yellow"],img:"images/terrace2.jpeg",analysisImg:"images/analysis2.jpg"},
+  {id:3,name:"Terrace 3",icon:"",zones:["red","orange","yellow"],img:"images/terrace3.jpeg",analysisImg:"images/analysis3.jpg"},
+  {id:4,name:"Terrace 4",icon:"",zones:["red"],img:"images/terrace4.jpeg",analysisImg:"images/analysis4.jpg"},
+  {id:5,name:"Terrace 5",icon:"",zones:["red","orange","yellow"],img:"images/terrace5.jpeg",analysisImg:"images/analysis5.jpeg"},
+];
+
+const ZC={red:{dot:"#ef4444",label:"High Sunlight"},orange:{dot:"#f97316",label:"Medium Sunlight"},yellow:{dot:"#eab308",label:"Low Sunlight"}};
+
+const PLANTS={
+  red:{title:"🔴 High Sunlight Plants",color:"#ef4444",cats:[
+    {name:"🥬 Vegetables",plants:["Tomato","Chilli","Brinjal","Lady Finger (Okra)","Bitter Gourd","Bottle Gourd","Ridge Gourd","Drumstick (Murungai)"]},
+    {name:"🌸 Flowers",plants:["Hibiscus","Rose","Sunflower","Bougainvillea"]},
+    {name:"🍋 Fruits",plants:["Papaya","Guava","Lemon"]},
+  ]},
+  orange:{title:"🟠 Medium Sunlight Plants",color:"#f97316",cats:[
+    {name:"🌿 Herbs & Greens",plants:["Mint (Pudhina)","Coriander (Kothamalli)","Spinach (Pasalai Keerai)","Amaranthus (Arai Keerai)","Fenugreek (Vendhaya Keerai)","Curry Leaves","Aloe Vera","Turmeric","Beans","Beetroot"]},
+  ]},
+  yellow:{title:"🟡 Low / No Sunlight Plants",color:"#eab308",cats:[
+    {name:"🪴 Indoor / Shade",plants:["Money Plant","Snake Plant","Areca Palm","Peace Lily","Fern","ZZ Plant","Aglaonema","Philodendron"]},
+  ]}
+};
+
+const PD={
+  "Tomato":{sun:"High",water:"Every 2–3 days",harvest:"60–90 days",pot:"12–15 inch",fertilizer:"Every 15 days (NPK)",phases:[30,60,80,100,70],icon:"🍅",zone:"red",
+    care:{day1:"Prepare soil with compost",day3:"Sow seeds 0.5cm deep",day7:"First watering check",day14:"Seedling emerges, provide full sun",day21:"Thin to 1 plant per pot",day30:"Add stake/support",day45:"First flowers appear",day60:"First harvest begins"}},
+  "Chilli":{sun:"High",water:"Every 2 days",harvest:"70–100 days",pot:"10–12 inch",fertilizer:"Every 20 days",phases:[25,55,75,100,65],icon:"🌶️",zone:"red",
+    care:{day1:"Soak seeds 6hrs before planting",day5:"Sow in seed tray",day14:"Transplant to pot",day21:"Start fertilizing",day35:"Pinch growing tips",day50:"Flowers appear",day70:"First harvest"}},
+  "Brinjal":{sun:"High",water:"Every 2–3 days",harvest:"65–85 days",pot:"12–15 inch",fertilizer:"Every 15 days",phases:[30,60,85,100,70],icon:"🍆",zone:"red",
+    care:{day1:"Fill pot with 60% soil + 40% compost",day3:"Plant seedling",day10:"Water daily in morning",day20:"Apply fertilizer",day35:"Staking needed",day50:"Flowers emerge",day65:"Harvest"}},
+  "Lady Finger (Okra)":{sun:"High",water:"Every 2 days",harvest:"50–60 days",pot:"10–12 inch",fertilizer:"Every 15 days",phases:[20,50,80,100,60],icon:"🌿",zone:"red",care:{day1:"Direct sow 2cm deep",day7:"Germination",day20:"Thin plants",day30:"First fertilizer",day45:"Flowering",day55:"Harvest every 2 days"}},
+  "Bitter Gourd":{sun:"High",water:"Every 2 days",harvest:"55–65 days",pot:"15–18 inch",fertilizer:"Every 20 days",phases:[25,50,80,100,75],icon:"🥒",zone:"red",care:{day1:"Sow 2 seeds per pot",day7:"Germination",day14:"Setup trellis",day25:"Start climbing",day40:"Flowers",day55:"Harvest"}},
+  "Bottle Gourd":{sun:"High",water:"Daily in summer",harvest:"55–75 days",pot:"20–24 inch",fertilizer:"Every 15 days",phases:[20,45,75,100,70],icon:"🫙",zone:"red",care:{day1:"Large pot 24inch needed",day5:"Sow seeds",day10:"First watering",day20:"Trellis setup",day35:"Vine training",day55:"Harvest"}},
+  "Ridge Gourd":{sun:"High",water:"Every 2 days",harvest:"60–70 days",pot:"18–20 inch",fertilizer:"Every 20 days",phases:[20,45,80,100,65],icon:"🥦",zone:"red",care:{day1:"Prepare pot with drainage holes",day3:"Sow 2 seeds",day10:"Thin to 1 plant",day20:"Trellis needed",day40:"Flowers",day60:"Harvest"}},
+  "Drumstick (Murungai)":{sun:"High",water:"Weekly",harvest:"6–8 months",pot:"20–24 inch",fertilizer:"Monthly",phases:[15,40,65,90,100],icon:"🌴",zone:"red",care:{day1:"Plant cutting or seedling",day30:"First watering reduction",day60:"Prune to 1m",day90:"New branches",day120:"Flowers form",day180:"First harvest"}},
+  "Hibiscus":{sun:"High",water:"Daily in summer",harvest:"Perennial",pot:"12–15 inch",fertilizer:"Every 15 days",phases:[30,60,85,100,95],icon:"🌺",zone:"red",care:{day1:"Plant in well-draining pot",day7:"Morning watering only",day14:"First fertilizer",day30:"Pinch dead blooms",day45:"New buds form",day60:"Peak blooming"}},
+  "Rose":{sun:"High",water:"Every 2 days",harvest:"Perennial",pot:"12 inch",fertilizer:"Every 15 days",phases:[25,55,80,100,90],icon:"🌹",zone:"red",care:{day1:"Plant with root ball intact",day7:"Morning deep watering",day14:"Neem oil spray",day21:"Fertilize",day35:"Prune dead stems",day50:"New flowers"}},
+  "Sunflower":{sun:"High",water:"Weekly deep",harvest:"70–100 days",pot:"12–15 inch",fertilizer:"Monthly",phases:[20,45,75,100,80],icon:"🌻",zone:"red",care:{day1:"Sow 2cm deep",day10:"Germination",day20:"Thin to 1 plant",day35:"Stake tall varieties",day60:"Bud appears",day80:"Full bloom"}},
+  "Bougainvillea":{sun:"High",water:"Every 3–4 days",harvest:"Perennial ornamental",pot:"15–20 inch",fertilizer:"Monthly",phases:[20,50,75,95,100],icon:"🌸",zone:"red",care:{day1:"Plant with soil ball intact",day14:"Reduce watering to encourage blooms",day21:"First fertilizer (phosphorus)",day45:"New growth",day60:"Bracts appear"}},
+  "Papaya":{sun:"High",water:"Every 2–3 days",harvest:"9–11 months",pot:"20–24 inch",fertilizer:"Every 15 days",phases:[15,35,60,85,100],icon:"🍈",zone:"red",care:{day1:"Plant seedling",day30:"First fertilizer",day60:"Regular watering",day90:"Trunk develops",day150:"Flowers",day270:"Harvest"}},
+  "Guava":{sun:"High",water:"Weekly",harvest:"2–4 years",pot:"20–24 inch",fertilizer:"Quarterly",phases:[10,30,55,80,100],icon:"🍏",zone:"red",care:{day1:"Plant grafted sapling",day30:"First pruning",day90:"Establish roots",day180:"First flush",day365:"Annual pruning"}},
+  "Lemon":{sun:"High",water:"Every 3 days",harvest:"6–9 months",pot:"15–20 inch",fertilizer:"Monthly",phases:[15,35,60,85,100],icon:"🍋",zone:"red",care:{day1:"Plant sapling",day14:"First fertilizer",day30:"Pest check",day60:"Flower buds",day120:"Fruits form",day200:"Harvest"}},
+  "Mint (Pudhina)":{sun:"Partial",water:"Daily",harvest:"30–40 days",pot:"8–10 inch",fertilizer:"Every 20 days",phases:[35,70,95,100,90],icon:"🌿",zone:"orange",care:{day1:"Plant stem cutting in moist soil",day3:"Water daily",day7:"First roots form",day14:"New leaves",day25:"Harvest outer leaves",day30:"Full harvest"}},
+  "Coriander (Kothamalli)":{sun:"Partial",water:"Every 2 days",harvest:"25–30 days",pot:"6–8 inch",fertilizer:"Every 20 days",phases:[40,80,100,85,60],icon:"🌱",zone:"orange",care:{day1:"Crush seeds slightly, sow",day5:"Germination",day12:"Thin seedlings",day20:"First harvest (leaves)",day30:"Let some bolt for seeds"}},
+  "Spinach (Pasalai Keerai)":{sun:"Partial",water:"Every 2 days",harvest:"30–45 days",pot:"8–10 inch",fertilizer:"Every 15 days",phases:[35,75,100,90,70],icon:"🥬",zone:"orange",care:{day1:"Sow seeds 1cm deep",day7:"Germination",day14:"Thin to 5cm apart",day21:"First fertilizer",day30:"First harvest"}},
+  "Amaranthus (Arai Keerai)":{sun:"Partial",water:"Every 2 days",harvest:"25–35 days",pot:"8–10 inch",fertilizer:"Every 15 days",phases:[40,80,100,90,75],icon:"🥗",zone:"orange",care:{day1:"Broadcast sow seeds",day5:"Germination",day14:"Thin plants",day20:"Water regularly",day28:"Harvest"}},
+  "Fenugreek (Vendhaya Keerai)":{sun:"Partial",water:"Every 2 days",harvest:"20–30 days",pot:"6–8 inch",fertilizer:"Every 20 days",phases:[45,85,100,85,65],icon:"🌿",zone:"orange",care:{day1:"Soak seeds overnight",day2:"Sow densely",day5:"Germination",day15:"Harvest microgreens OR",day25:"Full leaf harvest"}},
+  "Curry Leaves":{sun:"Partial/Full",water:"Every 2–3 days",harvest:"Perennial",pot:"12 inch",fertilizer:"Monthly",phases:[20,50,75,95,100],icon:"🍃",zone:"orange",care:{day1:"Plant sapling",day14:"First watering schedule",day30:"Iron supplement",day60:"First harvest",day90:"Regular pruning"}},
+  "Aloe Vera":{sun:"Partial",water:"Every 7–10 days",harvest:"6–12 months",pot:"8–10 inch",fertilizer:"Rarely",phases:[25,55,80,100,95],icon:"🌵",zone:"orange",care:{day1:"Plant offset (pup)",day14:"No watering first 2 weeks",day30:"First watering",day90:"New pups appear",day180:"Gel leaves mature"}},
+  "Turmeric":{sun:"Partial",water:"Every 3 days",harvest:"8–10 months",pot:"15 inch",fertilizer:"Monthly",phases:[15,40,65,90,100],icon:"🟡",zone:"orange",care:{day1:"Plant rhizome 5cm deep",day21:"First sprout",day45:"Leaves emerge",day90:"Regular watering",day180:"Reduce water",day270:"Harvest"}},
+  "Beans":{sun:"Partial",water:"Every 2 days",harvest:"45–65 days",pot:"10–12 inch",fertilizer:"Every 15 days",phases:[30,60,90,100,80],icon:"🫘",zone:"orange",care:{day1:"Sow 3cm deep",day7:"Germination",day14:"Stake",day25:"Flowers",day45:"First pods",day60:"Full harvest"}},
+  "Beetroot":{sun:"Partial",water:"Every 2–3 days",harvest:"55–70 days",pot:"10–12 inch",fertilizer:"Every 15 days",phases:[25,55,85,100,90],icon:"🫐",zone:"orange",care:{day1:"Sow seeds 2cm deep",day10:"Thin to 8cm apart",day20:"First fertilizer",day40:"Root swelling",day60:"Harvest"}},
+  "Money Plant":{sun:"Low/Indirect",water:"Weekly",harvest:"Perennial",pot:"6–8 inch",fertilizer:"Monthly",phases:[30,60,80,95,100],icon:"💚",zone:"yellow",care:{day1:"Plant stem cutting in soil or water",day7:"New root formation",day14:"First leaf",day30:"Monthly fertilizer",day60:"Repot if rootbound"}},
+  "Snake Plant":{sun:"Low/Indirect",water:"Every 10–14 days",harvest:"Perennial",pot:"8–10 inch",fertilizer:"Every 2 months",phases:[20,50,75,95,100],icon:"🐍",zone:"yellow",care:{day1:"Plant offset",day14:"First watering",day30:"Wipe leaves clean",day60:"Fertilize",day180:"Check for pups"}},
+  "Areca Palm":{sun:"Low/Indirect",water:"Every 3–4 days",harvest:"Perennial",pot:"14–18 inch",fertilizer:"Monthly",phases:[15,40,65,85,100],icon:"🌴",zone:"yellow",care:{day1:"Plant with root ball",day7:"Morning misting",day14:"Balanced fertilizer",day30:"Trim brown tips",day90:"Report if needed"}},
+  "Peace Lily":{sun:"Low/Indirect",water:"Every 5–7 days",harvest:"Perennial",pot:"10–12 inch",fertilizer:"Monthly",phases:[25,55,80,100,90],icon:"⚪",zone:"yellow",care:{day1:"Plant in indirect light spot",day7:"Water when top soil dry",day14:"Fertilize",day30:"White spathe appears",day60:"Repot annually"}},
+  "Fern":{sun:"Low/Indirect",water:"Every 2–3 days",harvest:"Perennial",pot:"8–10 inch",fertilizer:"Monthly",phases:[30,65,85,100,95],icon:"🌿",zone:"yellow",care:{day1:"Plant in peat-moss mix",day3:"Mist daily",day7:"High humidity needed",day14:"Fertilize lightly",day30:"Remove dead fronds"}},
+  "ZZ Plant":{sun:"Low/Indirect",water:"Every 2–3 weeks",harvest:"Perennial",pot:"8–10 inch",fertilizer:"Every 2 months",phases:[20,45,70,90,100],icon:"🪴",zone:"yellow",care:{day1:"Plant rhizome",day21:"First watering",day30:"Check drainage",day60:"Fertilize",day180:"New stems emerge"}},
+  "Aglaonema":{sun:"Low/Indirect",water:"Weekly",harvest:"Perennial",pot:"8–12 inch",fertilizer:"Monthly",phases:[25,55,80,100,95],icon:"🌿",zone:"yellow",care:{day1:"Plant in shade",day7:"Water moderately",day14:"Fertilize",day30:"Wipe leaves",day60:"New shoots"}},
+  "Philodendron":{sun:"Low/Indirect",water:"Weekly",harvest:"Perennial",pot:"8–12 inch",fertilizer:"Monthly",phases:[25,55,80,100,95],icon:"💚",zone:"yellow",care:{day1:"Plant cutting with node",day7:"Indirect bright light",day14:"First roots form",day21:"New leaf",day30:"Fertilize monthly"}},
+};
+
+/* ================================================================ */
+let selectedTerrace=null;
+const selectedPlants=new Set();
+let currentPlantModalName=null;
+
+function init(){
+  const grid=document.getElementById("terraceGrid");
+  TERRACES.forEach(t=>{
+    const c=document.createElement("div");
+    c.className="tcard"; c.id="tc-"+t.id; c.onclick=()=>selectTerrace(t.id);
+    const zh=t.zones.map(z=>`<span class="zdot" style="background:${ZC[z].dot}" title="${ZC[z].label}"></span>`).join("");
+    c.innerHTML=`
+      <div class="tim">
+        <img src="${t.img}" alt="${t.name}"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;top:0;left:0;">
+        <div class="tph">${t.icon}</div>
+      </div>
+      <div class="tinf"><h3>${t.name}</h3><div class="tzones">${zh}</div></div>`;
+    grid.appendChild(c);
+  });
+}
+
+function selectTerrace(id){
+  selectedTerrace=TERRACES.find(t=>t.id===id);
+  document.querySelectorAll(".tcard").forEach(c=>c.classList.remove("selected"));
+  document.getElementById("tc-"+id).classList.add("selected");
+  document.getElementById("selTitle").textContent=selectedTerrace.name;
+  document.getElementById("selZoneInfo").textContent=selectedTerrace.zones.map(z=>ZC[z].label).join(" · ");
+  const pb=document.getElementById("previewBody");
+  pb.innerHTML=`<img class="prev-img" src="${selectedTerrace.img}" alt="${selectedTerrace.name}"
+    onerror="this.outerHTML='<div class=\\'prev-ph\\'><div class=\\'bi\\'>${selectedTerrace.icon}</div><p>Place image at:</p><span class=\\'hint\\'>${selectedTerrace.img}</span></div>'">`;
+  document.getElementById("analysisResult").classList.remove("visible");
+  document.getElementById("aMiss").classList.add("hidden");
+  ["red","orange","yellow"].forEach(z=>{
+    const b=document.getElementById("btn"+z[0].toUpperCase()+z.slice(1));
+    if(selectedTerrace.zones.includes(z)){b.classList.remove("faded");b.classList.add("active");}
+    else{b.classList.add("faded");b.classList.remove("active");}
+  });
+  document.getElementById("analysisPanel").classList.add("visible");
+  document.getElementById("plantSec").classList.add("hidden");
+  setTimeout(()=>document.getElementById("analysisPanel").scrollIntoView({behavior:"smooth",block:"nearest"}),100);
+}
+
+function runAnalysis(){
+  if(!selectedTerrace){showToast("⚠ Select a terrace first!");return;}
+  const res=document.getElementById("analysisResult");
+  const body=document.getElementById("aBody");
+  const miss=document.getElementById("aMiss");
+  document.getElementById("aLabel").textContent=selectedTerrace.name+" — "+selectedTerrace.zones.map(z=>ZC[z].label).join(", ");
+  const ti=new Image();
+  ti.onload=()=>{
+    body.innerHTML=`<img src="${selectedTerrace.analysisImg}" alt="Analysis" style="width:100%;display:block;min-height:260px;object-fit:cover;">`;
+    miss.classList.add("hidden"); res.classList.add("visible");
+    res.scrollIntoView({behavior:"smooth",block:"nearest"});
+    showToast("✅ Analysis loaded!");
+  };
+  ti.onerror=()=>{
+    body.innerHTML=`<canvas id="ac" class="acanvas" width="700" height="260"></canvas>`;
+    drawCanvas(selectedTerrace.zones,selectedTerrace.id);
+    miss.textContent="⚠ Add your analysis image: "+selectedTerrace.analysisImg;
+    miss.classList.remove("hidden"); res.classList.add("visible");
+    res.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+  ti.src=selectedTerrace.analysisImg;
+}
+
+function drawCanvas(zones,id){
+  const c=document.getElementById("ac"); if(!c)return;
+  const ctx=c.getContext("2d"); const W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle="#f0fdf4"; ctx.fillRect(0,0,W,H);
+  if(zones.length===1){
+    const g=ctx.createRadialGradient(W/2,H/2,20,W/2,H/2,Math.max(W,H)*0.6);
+    g.addColorStop(0,"rgba(239,68,68,0.88)"); g.addColorStop(1,"rgba(239,68,68,0.2)");
+    ctx.fillStyle=g; ctx.fillRect(28,28,W-56,H-56);
+  } else {
+    ctx.fillStyle="rgba(234,179,8,0.45)"; ctx.fillRect(28,28,W-56,H-56);
+    ctx.fillStyle="rgba(249,115,22,0.58)"; ctx.fillRect(72,52,W-144,H-104);
+    const g=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,108);
+    g.addColorStop(0,"rgba(239,68,68,0.95)"); g.addColorStop(1,"rgba(239,68,68,0.4)");
+    ctx.fillStyle=g; ctx.fillRect(138,86,W-276,H-172);
+  }
+  ctx.strokeStyle="rgba(255,255,255,0.18)"; ctx.lineWidth=1;
+  for(let x=50;x<W-28;x+=44){ctx.beginPath();ctx.moveTo(x,28);ctx.lineTo(x,H-28);ctx.stroke();}
+  for(let y=50;y<H-28;y+=44){ctx.beginPath();ctx.moveTo(28,y);ctx.lineTo(W-28,y);ctx.stroke();}
+  ctx.font="30px serif"; ctx.fillText("☀",W/2-15,H/2+10);
+  ctx.fillStyle="rgba(22,101,52,0.55)"; ctx.font="bold 11px DM Sans,sans-serif";
+  ctx.fillText("Canvas Preview — Add: images/analysis"+id+".jpg",34,18);
+  let lx=40;
+  const zc={red:"rgba(239,68,68,0.7)",orange:"rgba(249,115,22,0.65)",yellow:"rgba(234,179,8,0.55)"};
+  zones.forEach(z=>{ctx.fillStyle=zc[z];ctx.fillRect(lx,H-24,12,12);ctx.fillStyle="#374151";ctx.font="10px DM Sans,sans-serif";ctx.fillText(ZC[z].label,lx+16,H-13);lx+=120;});
+}
+
+function showPlants(zone){
+  if(!selectedTerrace||!selectedTerrace.zones.includes(zone))return;
+  const data=PLANTS[zone];
+  const sec=document.getElementById("plantSec");
+  const container=document.getElementById("pcats");
+  document.getElementById("plantSecTitle").textContent=data.title+" — Click to Select";
+  document.getElementById("plantSecSub").textContent="Click plants you want to grow. They appear in the bar below. Then get your personalized Care Calendar!";
+  container.innerHTML="";
+  data.cats.forEach(cat=>{
+    const div=document.createElement("div"); div.className="pcat";
+    const hdr=document.createElement("div"); hdr.className="pcat-hdr"; hdr.style.background=data.color; hdr.textContent=cat.name; div.appendChild(hdr);
+    const ul=document.createElement("ul"); ul.className="plist";
+    cat.plants.forEach(plant=>{
+      const li=document.createElement("li"); li.id="pli-"+plant.replace(/\s+/g,"-");
+      if(selectedPlants.has(plant))li.classList.add("selected-plant");
+      li.innerHTML=`<span class="pname">${plant}</span><span class="pcheck">✓</span>`;
+      li.addEventListener("click",(e)=>{
+        if(e.target.closest(".pname"))togglePlant(plant,li);
+        else openPlantModal(plant);
+      });
+      ul.appendChild(li);
+    });
+    div.appendChild(ul); container.appendChild(div);
+  });
+  sec.classList.remove("hidden");
+  setTimeout(()=>sec.scrollIntoView({behavior:"smooth"}),100);
+}
+
+function togglePlant(name,li){
+  if(selectedPlants.has(name)){selectedPlants.delete(name);li.classList.remove("selected-plant");}
+  else{selectedPlants.add(name);li.classList.add("selected-plant");showToast("✅ "+name+" added!");}
+  updateSelBar();
+}
+
+function updateSelBar(){
+  const bar=document.getElementById("selBar");
+  const tags=document.getElementById("selTags");
+  document.getElementById("selCount").textContent=selectedPlants.size;
+  tags.innerHTML="";
+  selectedPlants.forEach(p=>{
+    const tag=document.createElement("span"); tag.className="sel-tag";
+    const pd2=PD[p];
+    tag.innerHTML=`${pd2?pd2.icon:"🌿"} ${p} <button onclick="removePlant('${p}')" title="Remove">×</button>`;
+    tags.appendChild(tag);
+  });
+  bar.classList.toggle("visible",selectedPlants.size>0);
+}
+
+function removePlant(name){
+  selectedPlants.delete(name);
+  const li=document.getElementById("pli-"+name.replace(/\s+/g,"-"));
+  if(li)li.classList.remove("selected-plant");
+  updateSelBar();
+}
+
+function openPlantModal(plantName){
+  currentPlantModalName=plantName;
+  const d=PD[plantName]||{sun:"Varies",water:"Regular",harvest:"Varies",pot:"8–12 inch",fertilizer:"Monthly",phases:[30,60,80,100,90],icon:"🌿",zone:"red"};
+  const labels=["Sprout","Seedling","Vegetative","Flowering","Mature"];
+  const colors=["#bbf7d0","#86efac","#4ade80","#22c55e","#16a34a"];
+  const maxP=Math.max(...d.phases);
+  const ph=d.phases.map((v,i)=>`<div class="phi"><div style="background:${colors[i]};height:${(v/maxP)*48+8}px;border-radius:5px;"></div><span>${labels[i]}</span></div>`).join("");
+  const sc=d.zone==="red"?"#ef4444":d.zone==="orange"?"#f97316":"#eab308";
+  const isSel=selectedPlants.has(plantName);
+  document.getElementById("plantCard").innerHTML=`
+    <div class="mc-hdr">
+      <div class="mc-icon">${d.icon}</div>
+      <div class="mc-title">
+        <h2>${plantName}</h2>
+        <span class="suntag" style="background:${sc}33;border:1px solid ${sc}66">${d.sun} Sunlight</span>
+      </div>
+      <button class="mc-close" onclick="closePlantModal()">✕</button>
+    </div>
+    <div class="mc-body">
+      <div class="info-grid">
+        <div class="iitem"><div class="ilabel">💧 Watering</div><div class="ival">${d.water}</div></div>
+        <div class="iitem"><div class="ilabel">🌾 Harvest (Aruvadai)</div><div class="ival">${d.harvest}</div></div>
+        <div class="iitem"><div class="ilabel">🪴 Pot Size</div><div class="ival">${d.pot}</div></div>
+        <div class="iitem"><div class="ilabel">🌿 Fertilizer</div><div class="ival">${d.fertilizer}</div></div>
+      </div>
+      <div class="phase-chart"><h4>📈 Growing Phase</h4><div class="phases">${ph}</div></div>
+      <div class="mc-actions">
+        <button class="btn-sel-plant ${isSel?"deselect":""}" onclick="togglePlantFromModal('${plantName}')">
+          ${isSel?"✗ Remove from Selection":"✅ Select This Plant"}
+        </button>
+        <a class="btn-buy-plant" href="terracemarket.html?plant=${encodeURIComponent(plantName)}">🛒 Buy Seeds</a>
+      </div>
+    </div>`;
+  document.getElementById("plantModal").classList.add("visible");
+}
+
+function togglePlantFromModal(name){
+  const li=document.getElementById("pli-"+name.replace(/\s+/g,"-"));
+  togglePlant(name,li||{classList:{add:()=>{},remove:()=>{}}});
+  openPlantModal(name);
+}
+
+function closePlantModal(){document.getElementById("plantModal").classList.remove("visible");}
+document.getElementById("plantModal").addEventListener("click",e=>{if(e.target===document.getElementById("plantModal"))closePlantModal();});
+
+function goCalendar(){
+  if(selectedPlants.size===0){showToast("⚠ Select at least one plant first!");return;}
+  const plants=Array.from(selectedPlants);
+  localStorage.setItem("terraSunPlants",JSON.stringify(plants));
+  localStorage.setItem("terraSunTerrace",selectedTerrace?selectedTerrace.name:"My Terrace");
+  window.location.href="plant-care-calendar.html";
+}
+
+function goMarket(){
+  const plants=Array.from(selectedPlants);
+  localStorage.setItem("terraSunPlants",JSON.stringify(plants));
+  window.location.href="terracemarket.html";
+}
+
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),3000);
+}
+
+init();
+</script>
+</body>
+</html>
