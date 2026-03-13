@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — TerraceIQ | Smart Terrace Gardening</title>
+    <meta name="description"
+        content="Sign in to TerraceIQ — your AI-powered smart terrace gardening platform. Access crop analysis, weather alerts, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
+    <style>
+        :root {
+            --g1: #1a4731;
+            --g2: #2d6a4f;
+            --g3: #52b788;
+            --g4: #95d5b2;
+            --gl: #d8f3dc;
+            --cream: #f8faf9;
+            --dark: #0f1f14;
+            --text: #1a2e20;
+            --muted: #5a7a63;
+            --border: #ddeee2;
+            --fb: 'Poppins', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ═══ ANIMATED BACKGROUND ═══ */
+        .auth-page {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        .auth-page::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 10% 30%, rgba(82, 183, 136, 0.12), transparent),
+                radial-gradient(ellipse 50% 50% at 90% 60%, rgba(45, 106, 79, 0.08), transparent),
+                radial-gradient(ellipse 70% 40% at 50% 80%, rgba(149, 213, 178, 0.1), transparent);
+            z-index: 0;
+        }
+
+        /* Floating decorative elements */
+        .float-leaf {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.15;
+            animation: floatLeaf 8s ease-in-out infinite;
+            pointer-events: none;
+            font-size: 32px;
+        }
+
+        .float-leaf:nth-child(1) {
+            top: 8%;
+            left: 5%;
+            animation-delay: 0s;
+            font-size: 28px;
+        }
+
+        .float-leaf:nth-child(2) {
+            top: 15%;
+            right: 8%;
+            animation-delay: 2s;
+            font-size: 36px;
+        }
+
+        .float-leaf:nth-child(3) {
+            bottom: 25%;
+            left: 10%;
+            animation-delay: 4s;
+            font-size: 24px;
+        }
+
+        .float-leaf:nth-child(4) {
+            top: 50%;
+            right: 5%;
+            animation-delay: 1s;
+            font-size: 30px;
+        }
+
+        .float-leaf:nth-child(5) {
+            bottom: 10%;
+            right: 15%;
+            animation-delay: 3s;
+            font-size: 20px;
+        }
+
+        .float-leaf:nth-child(6) {
+            bottom: 35%;
+            left: 3%;
+            animation-delay: 5s;
+            font-size: 22px;
+        }
+
+        @keyframes floatLeaf {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-12px) rotate(5deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(-3deg);
+            }
+
+            75% {
+                transform: translateY(-8px) rotate(4deg);
+            }
+        }
+
+        /* ═══ AUTH CONTAINER ═══ */
+        .auth-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1000px;
+            width: 100%;
+            min-height: 620px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow:
+                0 50px 120px rgba(0, 0, 0, 0.12),
+                0 0 0 1px rgba(82, 183, 136, 0.08);
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ═══ LEFT PANEL — BRANDING ═══ */
+        .auth-brand-panel {
+            background: linear-gradient(145deg, var(--g1) 0%, var(--g2) 50%, #1e5a3a 100%);
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-brand-panel::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -80px;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .auth-brand-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -40px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .brand-logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-logo-text {
+            font-weight: 900;
+            font-size: 26px;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-logo-hi {
+            color: var(--g3);
+        }
+
+        .brand-headline {
+            font-weight: 800;
+            font-size: 32px;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-headline em {
+            font-style: italic;
+            color: var(--g4);
+        }
+
+        .brand-subtitle {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.75;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-features {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            backdrop-filter: blur(4px);
+            transition: all 0.25s;
+        }
+
+        .brand-feature:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateX(4px);
+        }
+
+        .brand-feature-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .brand-feature-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+        }
+
+        .brand-feature-text strong {
+            display: block;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* ═══ RIGHT PANEL — FORM ═══ */
+        .auth-form-panel {
+            background: #fff;
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-greeting {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--g3);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-title {
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon-left {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+
+        .input-icon-right {
+            position: absolute;
+            right: 4px;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            opacity: 0.45;
+            transition: opacity 0.2s;
+        }
+
+        .input-icon-right:hover {
+            opacity: 1;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: #f9faf8;
+            border: 1.5px solid #e8ede4;
+            border-radius: 12px;
+            padding: 13px 16px 13px 40px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: var(--fb);
+            outline: none;
+            transition: all 0.22s;
+        }
+
+        .form-group input.has-right-icon {
+            padding-right: 42px;
+        }
+
+        .form-group input:focus {
+            border-color: var(--g3);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.12);
+        }
+
+        .form-group input.error {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+        }
+
+        .form-group input::placeholder {
+            color: #b5c4b8;
+        }
+
+        .error-msg {
+            font-size: 11px;
+            color: #dc2626;
+            background: #fef2f2;
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        /* OTP row */
+        .otp-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .otp-row .input-wrapper {
+            flex: 1;
+        }
+
+        .otp-send-btn {
+            flex-shrink: 0;
+            padding: 0 16px;
+            height: 46px;
+            background: var(--gl);
+            border: 1.5px solid rgba(45, 106, 79, 0.2);
+            border-radius: 12px;
+            color: var(--g2);
+            font-size: 12px;
+            font-weight: 700;
+            font-family: var(--fb);
+            cursor: pointer;
+            transition: all 0.22s;
+            white-space: nowrap;
+        }
+
+        .otp-send-btn:hover:not(:disabled) {
+            background: var(--g2);
+            color: #fff;
+            border-color: var(--g2);
+        }
+
+        .otp-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Password strength bar */
+        .strength-bar {
+            display: flex;
+            gap: 3px;
+            margin-top: 6px;
+        }
+
+        .strength-seg {
+            height: 3px;
+            flex: 1;
+            background: #e5e7eb;
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .strength-label {
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 3px;
+        }
+
+        /* Forgot password */
+        .forgot-link {
+            text-align: right;
+            margin: -8px 0 14px;
+        }
+
+        .forgot-link a {
+            font-size: 12px;
+            color: var(--g2);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .forgot-link a:hover {
+            color: var(--g3);
+            text-decoration: underline;
+        }
+
+        /* Submit button */
+        .auth-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            font-family: var(--fb);
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 6px 20px rgba(27, 71, 49, 0.3);
+            letter-spacing: 0.02em;
+            margin-top: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-submit::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(27, 71, 49, 0.4);
+        }
+
+        .auth-submit:hover::after {
+            opacity: 1;
+        }
+
+        /* Divider */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e8ede4;
+        }
+
+        .auth-divider span {
+            font-size: 11px;
+            color: #aaa;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Social login */
+        .social-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border: 1.5px solid #e8ede4;
+            border-radius: 12px;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            font-family: var(--fb);
+            cursor: pointer;
+            transition: all 0.22s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--g3);
+            background: var(--gl);
+            transform: translateY(-1px);
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Switch link */
+        .auth-switch {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 20px;
+        }
+
+        .auth-switch a {
+            color: var(--g2);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .auth-switch a:hover {
+            color: var(--g3);
+            text-decoration: underline;
+        }
+
+        /* Two column names */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-90px);
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 99999;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            white-space: nowrap;
+            border: 1px solid var(--border);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.ok {
+            border-left: 4px solid var(--g2);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--g3);
+        }
+
+        .toast.fail {
+            border-left: 4px solid #dc2626;
+        }
+
+        /* Back to home link */
+        .back-home {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid var(--border);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            z-index: 100;
+            transition: all 0.22s;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        .back-home:hover {
+            background: #fff;
+            border-color: var(--g3);
+            color: var(--g2);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .back-home svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media (max-width: 768px) {
+            .auth-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 460px;
+            }
+
+            .auth-brand-panel {
+                display: none;
+            }
+
+            .auth-form-panel {
+                padding: 36px 24px;
+            }
+
+            .back-home {
+                top: 16px;
+                left: 16px;
+                padding: 8px 14px;
+                font-size: 12px;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-wrapper {
+                border-radius: 20px;
+                min-height: auto;
+            }
+
+            .auth-form-panel {
+                padding: 28px 20px;
+            }
+
+            .social-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="toast" id="toast"></div>
+
+    <a href="index.html" class="back-home" id="backHome">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Back to Home
+    </a>
+
+    <div class="auth-page">
+        <!-- Floating leaves -->
+        <div class="float-leaf">🌿</div>
+        <div class="float-leaf">🍃</div>
+        <div class="float-leaf">🌱</div>
+        <div class="float-leaf">🌿</div>
+        <div class="float-leaf">🍀</div>
+        <div class="float-leaf">🌾</div>
+
+        <div class="auth-wrapper">
+
+            <!-- LEFT — BRANDING PANEL -->
+            <div class="auth-brand-panel">
+                <div class="brand-logo">
+                    <div class="brand-logo-icon"><img src="logo.png" alt="TerraceIQ"></div>
+                    <span class="brand-logo-text"><span class="brand-logo-hi">Terrace</span>IQ</span>
+                </div>
+                <h2 class="brand-headline">Welcome to Your<br><em>Smart Garden</em></h2>
+                <p class="brand-subtitle">Sign in to access AI-powered crop analysis, personalised recommendations,
+                    weather alerts, and your complete terrace gardening toolkit.</p>
+                <div class="brand-features">
+                    <div class="brand-feature">
+                        <span class="brand-feature-icon">🤖</span>
+                        <div class="brand-feature-text">
+                            <strong>AI Terrace Analysis</strong>
+                            Upload a photo, get instant crop plans
+                        </div>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="brand-feature-icon">🌦️</span>
+                        <div class="brand-feature-text">
+                            <strong>Smart Weather Alerts</strong>
+                            Real-time watering recommendations
+                        </div>
+                    </div>
+                    <div class="brand-feature">
+                        <span class="brand-feature-icon">🛒</span>
+                        <div class="brand-feature-text">
+                            <strong>Terrace Market</strong>
+                            Seeds, tools & supplies delivered
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT — LOGIN FORM -->
+            <div class="auth-form-panel" id="loginPanel">
+                <div class="form-header">
+                    <div class="form-greeting">✦ Welcome Back</div>
+                    <h1 class="form-title">Sign In 👋</h1>
+                    <p class="form-subtitle">Enter your credentials to access your garden dashboard</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon-left">👤</span>
+                        <input type="text" id="loginUsername" placeholder="Your username"
+                            oninput="clearError(this, 'loginUsernameErr')">
+                    </div>
+                    <div class="error-msg" id="loginUsernameErr"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPass">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon-left">🔒</span>
+                        <input type="password" id="loginPass" class="has-right-icon" placeholder="Your password"
+                            oninput="clearError(this, 'loginPassErr')">
+                        <button class="input-icon-right" onclick="toggleEye('loginPass', this)">👁</button>
+                    </div>
+                    <div class="error-msg" id="loginPassErr"></div>
+                </div>
+
+                <button class="auth-submit" id="loginSubmit" onclick="doLogin()">Sign In →</button>
+
+                <div class="auth-switch">
+                    Don't have an account? <a href="register.html">Create one</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function doLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const pass = document.getElementById('loginPass').value;
+            let ok = true;
+
+            if (!username) {
+                showError('loginUsernameErr', 'Username is required.');
+                document.getElementById('loginUsername').classList.add('error');
+                ok = false;
+            }
+            if (!pass) {
+                showError('loginPassErr', 'Password is required.');
+                document.getElementById('loginPass').classList.add('error');
+                ok = false;
+            }
+
+            if (!ok) return;
+
+            localStorage.setItem('terraceiq_logged_in', 'true');
+            localStorage.setItem('terraceiq_user', username);
+            toast('Welcome back to TerraceIQ! 🌿', 'ok');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1200);
+        }
+
+        function toggleEye(id, btn) {
+            const input = document.getElementById(id);
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.textContent = isPassword ? '🙈' : '👁';
+        }
+
+        function showError(id, msg) {
+            const el = document.getElementById(id);
+            el.textContent = msg;
+            el.classList.add('show');
+        }
+
+        function clearError(input, errId) {
+            input.classList.remove('error');
+            const el = document.getElementById(errId);
+            if (el) { el.textContent = ''; el.classList.remove('show'); }
+        }
+
+        function toast(msg, type) {
+            const icons = { ok: '✅', info: '📧', fail: '❌' };
+            const t = document.getElementById('toast');
+            t.textContent = (icons[type] || '') + ' ' + msg;
+            t.className = `toast show ${type}`;
+            setTimeout(() => t.classList.remove('show'), 3800);
+        }
+    </script>
+
+    <script src="navbar.js"></script>
+</body>
+
+</html>

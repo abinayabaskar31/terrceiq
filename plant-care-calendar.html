@@ -1,687 +1,1616 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plant Care Calendar — TerraSun</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --g50:#f0fdf4;--g100:#dcfce7;--g200:#bbf7d0;--g400:#4ade80;
-  --g500:#22c55e;--g600:#16a34a;--g700:#15803d;--g800:#166534;
-  --red:#ef4444;--orange:#f97316;--yellow:#eab308;--blue:#3b82f6;
-  --purple:#8b5cf6;--pink:#ec4899;
-  --gray100:#f4f4f5;--gray200:#e4e4e7;--gray400:#a1a1aa;--gray600:#52525b;--gray800:#27272a;
-  --shadow:0 4px 24px rgba(0,0,0,0.08);
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'DM Sans',sans-serif;background:#f8fffe;color:var(--gray800);min-height:100vh;}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Care Calendar — TerraSun</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --g50: #f0fdf4;
+      --g100: #dcfce7;
+      --g200: #bbf7d0;
+      --g400: #4ade80;
+      --g500: #22c55e;
+      --g600: #16a34a;
+      --g700: #15803d;
+      --g800: #166534;
+      --red: #ef4444;
+      --orange: #f97316;
+      --yellow: #eab308;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --gray100: #f4f4f5;
+      --gray200: #e4e4e7;
+      --gray400: #a1a1aa;
+      --gray600: #52525b;
+      --gray800: #27272a;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
 
-/* HEADER */
-header{background:var(--g700);color:white;padding:0 2rem;display:flex;align-items:center;
-  justify-content:space-between;height:68px;position:sticky;top:0;z-index:200;
-  box-shadow:0 2px 16px rgba(22,101,52,0.3);}
-.logo{font-family:'Playfair Display',serif;font-size:1.4rem;display:flex;align-items:center;gap:8px;}
-.logo span{color:var(--g400);}
-nav{display:flex;gap:0.25rem;}
-nav a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:0.85rem;font-weight:500;
-  padding:0.4rem 0.9rem;border-radius:8px;transition:all 0.2s;}
-nav a:hover{background:rgba(255,255,255,0.15);}
-nav a.active{background:rgba(255,255,255,0.2);}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* PAGE HERO */
-.cal-hero{background:linear-gradient(135deg,var(--g700),var(--g800));color:white;padding:2.5rem 2rem;text-align:center;}
-.cal-hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:0.5rem;}
-.cal-hero p{opacity:0.8;font-size:0.95rem;max-width:500px;margin:0 auto 1rem;}
-.cal-hero .terrace-label{display:inline-block;background:rgba(255,255,255,0.15);
-  border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:0.3rem 1rem;font-size:0.82rem;font-weight:600;}
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f8fffe;
+      color: var(--gray800);
+      min-height: 100vh;
+    }
 
-.container{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+    /* HEADER */
+    header {
+      background: var(--g700);
+      color: white;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 2px 16px rgba(22, 101, 52, 0.3);
+    }
 
-/* NOTIFICATION BAR */
-.notif-bar{background:linear-gradient(90deg,#1e3a5f,#1e40af);color:white;padding:0.85rem 1.5rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
-.notif-bar-left{display:flex;align-items:center;gap:0.75rem;}
-.notif-icon{font-size:1.3rem;}
-.notif-text h4{font-size:0.9rem;font-weight:600;margin-bottom:0.1rem;}
-.notif-text p{font-size:0.76rem;opacity:0.75;}
-.notif-btn{background:white;color:#1e40af;border:none;padding:0.5rem 1.2rem;border-radius:20px;
-  font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
-.notif-btn:hover{background:#dbeafe;}
-.notif-status{font-size:0.78rem;opacity:0.7;white-space:nowrap;}
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-/* CALENDAR CONTROLS */
-.cal-controls{display:flex;align-items:center;justify-content:space-between;
-  padding:1.5rem 0 1rem;gap:1rem;flex-wrap:wrap;}
-.cal-controls h2{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--g700);}
-.ctrl-right{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;}
-.date-picker-wrap{display:flex;align-items:center;gap:0.5rem;background:white;
-  border:1.5px solid var(--g200);border-radius:9px;padding:0.45rem 0.9rem;}
-.date-picker-wrap label{font-size:0.78rem;color:var(--gray600);font-weight:600;white-space:nowrap;}
-.date-picker-wrap input{border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--gray800);}
-.view-toggle{display:flex;background:var(--gray100);border-radius:8px;overflow:hidden;border:1px solid var(--gray200);}
-.view-btn{background:none;border:none;padding:0.45rem 0.9rem;font-family:'DM Sans',sans-serif;
-  font-size:0.82rem;font-weight:600;cursor:pointer;color:var(--gray600);transition:all 0.2s;}
-.view-btn.active{background:var(--g600);color:white;}
-.back-btn{background:white;border:1.5px solid var(--g200);color:var(--g700);padding:0.45rem 1rem;
-  border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;
-  transition:all 0.2s;text-decoration:none;display:flex;align-items:center;gap:5px;}
-.back-btn:hover{background:var(--g50);}
+    .logo span {
+      color: var(--g400);
+    }
 
-/* PLANT FILTER PILLS */
-.plant-pills{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem;}
-.pill{background:white;border:1.5px solid var(--gray200);color:var(--gray600);
-  padding:0.3rem 0.85rem;border-radius:20px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
-.pill.active{background:var(--g600);border-color:var(--g600);color:white;}
-.pill:hover:not(.active){border-color:var(--g400);color:var(--g700);}
+    nav {
+      display: flex;
+      gap: 0.25rem;
+    }
 
-/* CALENDAR GRID VIEW */
-#calGrid{display:none;}
-#calGrid.visible{display:block;}
-.month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
-.month-nav h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--g700);}
-.mnav-btn{background:white;border:1.5px solid var(--g200);color:var(--g700);width:36px;height:36px;
-  border-radius:8px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
-.mnav-btn:hover{background:var(--g50);}
-.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px;}
-.cal-weekday{text-align:center;font-size:0.72rem;font-weight:700;color:var(--gray400);padding:0.4rem;}
-.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
-.cal-day{background:white;border:1.5px solid var(--gray200);border-radius:9px;
-  min-height:80px;padding:0.4rem;cursor:pointer;transition:all 0.2s;position:relative;}
-.cal-day:hover{border-color:var(--g400);transform:scale(1.02);}
-.cal-day.empty{background:transparent;border-color:transparent;pointer-events:none;}
-.cal-day.today{border-color:var(--g500);background:var(--g50);}
-.cal-day.today::after{content:'Today';position:absolute;top:3px;right:4px;
-  background:var(--g500);color:white;font-size:0.55rem;font-weight:700;padding:1px 5px;border-radius:4px;}
-.cal-day.has-tasks{border-color:var(--g300,#86efac);}
-.cal-day.start-day{background:var(--g100);border-color:var(--g600);}
-.cal-day-num{font-size:0.78rem;font-weight:700;color:var(--gray600);margin-bottom:0.25rem;}
-.cal-day-tasks{display:flex;flex-direction:column;gap:2px;}
-.task-dot{font-size:0.58rem;padding:1px 4px;border-radius:3px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    nav a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
 
-/* TIMELINE / LIST VIEW */
-#calList{display:none;}
-#calList.visible{display:block;}
-.timeline{position:relative;padding-left:2rem;}
-.timeline::before{content:'';position:absolute;left:0.65rem;top:0;bottom:0;width:2px;background:var(--g200);}
-.tl-item{position:relative;margin-bottom:1.25rem;animation:fadein 0.4s ease;}
-@keyframes fadein{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:translateX(0);}}
-.tl-dot{position:absolute;left:-1.65rem;top:0.8rem;width:14px;height:14px;border-radius:50%;
-  background:var(--g500);border:2.5px solid white;box-shadow:0 0 0 2px var(--g300,#86efac);}
-.tl-dot.today-dot{background:var(--g700);box-shadow:0 0 0 2px var(--g500),0 0 0 4px var(--g200);}
-.tl-dot.past-dot{background:var(--gray400);}
-.tl-card{background:white;border:1.5px solid var(--g200);border-radius:13px;overflow:hidden;
-  box-shadow:0 2px 12px rgba(0,0,0,0.05);transition:all 0.2s;}
-.tl-card:hover{box-shadow:var(--shadow);transform:translateX(3px);}
-.tl-card.today-card{border-color:var(--g500);box-shadow:0 0 0 2px rgba(34,197,94,0.15);}
-.tl-card.past-card{opacity:0.65;}
-.tl-hdr{padding:0.65rem 1rem;background:var(--g50);border-bottom:1px solid var(--g100);
-  display:flex;align-items:center;justify-content:space-between;}
-.tl-date{font-weight:700;color:var(--g700);font-size:0.88rem;}
-.tl-day-num{font-size:0.72rem;color:var(--gray600);}
-.tl-badge{padding:0.2rem 0.65rem;border-radius:12px;font-size:0.7rem;font-weight:700;}
-.tl-badge.today{background:var(--g500);color:white;}
-.tl-badge.upcoming{background:var(--blue);color:white;}
-.tl-badge.past{background:var(--gray200);color:var(--gray600);}
-.tl-tasks{padding:0.65rem 1rem;}
-.task-item{display:flex;align-items:flex-start;gap:0.75rem;padding:0.5rem 0;
-  border-bottom:1px solid var(--gray100);}
-.task-item:last-child{border-bottom:none;}
-.task-plant-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;
-  justify-content:center;font-size:1.1rem;flex-shrink:0;}
-.task-content{flex:1;}
-.task-plant-name{font-size:0.78rem;font-weight:700;color:var(--g700);margin-bottom:0.15rem;}
-.task-action{font-size:0.85rem;color:var(--gray800);font-weight:500;}
-.task-type-badge{display:inline-block;padding:0.12rem 0.5rem;border-radius:8px;font-size:0.65rem;font-weight:700;margin-top:0.2rem;}
-.task-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--gray200);
-  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
-.task-check.done{background:var(--g500);border-color:var(--g500);color:white;}
-.task-check:hover:not(.done){border-color:var(--g400);}
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
 
-/* NOTIFICATION PANEL */
-.notif-panel{background:white;border:1.5px solid var(--g200);border-radius:14px;padding:1.25rem;margin-bottom:1.5rem;box-shadow:var(--shadow);}
-.notif-panel h3{font-weight:700;color:var(--g700);font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:7px;}
-.notif-list{display:flex;flex-direction:column;gap:0.6rem;}
-.notif-item{display:flex;align-items:center;gap:0.75rem;padding:0.6rem;background:var(--g50);
-  border-radius:9px;border-left:3px solid var(--g500);}
-.notif-item.urgent{background:#fef2f2;border-left-color:var(--red);}
-.notif-item.warn{background:#fff7ed;border-left-color:var(--orange);}
-.ni-icon{font-size:1.2rem;flex-shrink:0;}
-.ni-content{flex:1;}
-.ni-title{font-size:0.82rem;font-weight:700;color:var(--gray800);}
-.ni-sub{font-size:0.72rem;color:var(--gray600);}
-.ni-time{font-size:0.7rem;color:var(--gray400);white-space:nowrap;}
+    nav a.active {
+      background: rgba(255, 255, 255, 0.2);
+    }
 
-/* STATS ROW */
-.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.75rem;margin-bottom:1.5rem;}
-.stat-card{background:white;border:1.5px solid var(--g200);border-radius:11px;padding:0.9rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
-.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--g700);font-weight:700;}
-.stat-label{font-size:0.72rem;color:var(--gray600);font-weight:600;margin-top:0.2rem;}
+    /* PAGE HERO */
+    .cal-hero {
+      background: linear-gradient(135deg, var(--g700), var(--g800));
+      color: white;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
 
-/* PLANT SUMMARY CARDS */
-.plant-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.9rem;margin-bottom:1.5rem;}
-.psum-card{background:white;border:1.5px solid var(--g200);border-radius:13px;overflow:hidden;box-shadow:var(--shadow);}
-.psum-hdr{padding:0.75rem 1rem;display:flex;align-items:center;gap:0.75rem;}
-.psum-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
-.psum-name{font-weight:700;font-size:0.88rem;color:var(--gray800);}
-.psum-harvest{font-size:0.72rem;color:var(--gray600);}
-.psum-prog{padding:0.5rem 1rem 0.75rem;}
-.prog-label{display:flex;justify-content:space-between;font-size:0.72rem;color:var(--gray600);font-weight:600;margin-bottom:0.3rem;}
-.prog-bar{height:6px;background:var(--g100);border-radius:3px;overflow:hidden;}
-.prog-fill{height:100%;background:var(--g500);border-radius:3px;transition:width 0.6s ease;}
-.psum-next{padding:0.5rem 1rem 0.75rem;background:var(--g50);border-top:1px solid var(--g100);}
-.psum-next-label{font-size:0.68rem;color:var(--g600);font-weight:700;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.2rem;}
-.psum-next-task{font-size:0.8rem;font-weight:600;color:var(--gray800);}
+    .cal-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      margin-bottom: 0.5rem;
+    }
 
-/* EMPTY STATE */
-.empty-state{text-align:center;padding:4rem 2rem;}
-.empty-state .emi{font-size:4rem;margin-bottom:1rem;display:block;}
-.empty-state h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--g700);margin-bottom:0.5rem;}
-.empty-state p{color:var(--gray600);font-size:0.9rem;max-width:380px;margin:0 auto 1.5rem;}
-.empty-state a{background:var(--g600);color:white;text-decoration:none;padding:0.75rem 1.75rem;
-  border-radius:9px;font-weight:600;font-size:0.9rem;transition:all 0.2s;display:inline-flex;align-items:center;gap:7px;}
-.empty-state a:hover{background:var(--g700);transform:translateY(-1px);}
+    .cal-hero p {
+      opacity: 0.8;
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin: 0 auto 1rem;
+    }
 
-/* MODAL */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;
-  align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(4px);}
-.modal-overlay.visible{display:flex;}
-.day-modal{background:white;border-radius:16px;max-width:500px;width:100%;max-height:88vh;
-  overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:slideup 0.3s ease;}
-@keyframes slideup{from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
-.dm-hdr{background:var(--g700);color:white;padding:1.2rem 1.35rem;border-radius:16px 16px 0 0;
-  display:flex;align-items:center;justify-content:space-between;}
-.dm-hdr h3{font-family:'Playfair Display',serif;font-size:1.15rem;}
-.dm-close{background:rgba(255,255,255,0.2);border:none;color:white;width:30px;height:30px;
-  border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
-.dm-close:hover{background:rgba(255,255,255,0.35);}
-.dm-body{padding:1.1rem;}
-.dm-tasks{display:flex;flex-direction:column;gap:0.65rem;}
-.dm-task{padding:0.75rem;background:var(--g50);border:1px solid var(--g200);border-radius:10px;}
-.dmt-plant{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.35rem;}
-.dmt-icon{font-size:1.2rem;}
-.dmt-name{font-weight:700;font-size:0.85rem;color:var(--g700);}
-.dmt-action{font-size:0.9rem;color:var(--gray800);font-weight:500;line-height:1.4;}
-.dmt-tip{font-size:0.78rem;color:var(--gray600);margin-top:0.3rem;font-style:italic;}
+    .cal-hero .terrace-label {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 0.3rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
 
-/* FOOTER */
-footer{background:var(--g800);color:rgba(255,255,255,0.65);text-align:center;padding:1.25rem;font-size:0.82rem;margin-top:2rem;}
-footer span{color:var(--g400);}footer a{color:var(--g400);text-decoration:none;}
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
-/* TOAST */
-#toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);
-  background:var(--g700);color:white;padding:0.65rem 1.4rem;border-radius:28px;font-size:0.85rem;
-  font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,0.2);z-index:9999;opacity:0;
-  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);white-space:nowrap;}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-.hidden{display:none!important;}
-@media(max-width:768px){
-  .cal-controls{flex-direction:column;align-items:flex-start;}
-  .stats-row{grid-template-columns:1fr 1fr;}
-  .cal-days{grid-template-columns:repeat(7,1fr);}
-  .cal-day{min-height:55px;}
-  nav a span{display:none;}
-}
-@media(max-width:500px){
-  .plant-summary-grid{grid-template-columns:1fr;}
-}
-</style>
+    /* NOTIFICATION BAR */
+    .notif-bar {
+      background: linear-gradient(90deg, #1e3a5f, #1e40af);
+      color: white;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .notif-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .notif-icon {
+      font-size: 1.3rem;
+    }
+
+    .notif-text h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .notif-text p {
+      font-size: 0.76rem;
+      opacity: 0.75;
+    }
+
+    .notif-btn {
+      background: white;
+      color: #1e40af;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .notif-btn:hover {
+      background: #dbeafe;
+    }
+
+    .notif-status {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      white-space: nowrap;
+    }
+
+    /* CALENDAR CONTROLS */
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cal-controls h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--g700);
+    }
+
+    .ctrl-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .date-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: white;
+      border: 1.5px solid var(--g200);
+      border-radius: 9px;
+      padding: 0.45rem 0.9rem;
+    }
+
+    .date-picker-wrap label {
+      font-size: 0.78rem;
+      color: var(--gray600);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .date-picker-wrap input {
+      border: none;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--gray800);
+    }
+
+    .view-toggle {
+      display: flex;
+      background: var(--gray100);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--gray200);
+    }
+
+    .view-btn {
+      background: none;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--gray600);
+      transition: all 0.2s;
+    }
+
+    .view-btn.active {
+      background: var(--g600);
+      color: white;
+    }
+
+    .back-btn {
+      background: white;
+      border: 1.5px solid var(--g200);
+      color: var(--g700);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .back-btn:hover {
+      background: var(--g50);
+    }
+
+    /* PLANT FILTER PILLS */
+    .plant-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      background: white;
+      border: 1.5px solid var(--gray200);
+      color: var(--gray600);
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill.active {
+      background: var(--g600);
+      border-color: var(--g600);
+      color: white;
+    }
+
+    .pill:hover:not(.active) {
+      border-color: var(--g400);
+      color: var(--g700);
+    }
+
+    /* CALENDAR GRID VIEW */
+    #calGrid {
+      display: none;
+    }
+
+    #calGrid.visible {
+      display: block;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .month-nav h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--g700);
+    }
+
+    .mnav-btn {
+      background: white;
+      border: 1.5px solid var(--g200);
+      color: var(--g700);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .mnav-btn:hover {
+      background: var(--g50);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 3px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gray400);
+      padding: 0.4rem;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-day {
+      background: white;
+      border: 1.5px solid var(--gray200);
+      border-radius: 9px;
+      min-height: 80px;
+      padding: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .cal-day:hover {
+      border-color: var(--g400);
+      transform: scale(1.02);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+
+    .cal-day.today {
+      border-color: var(--g500);
+      background: var(--g50);
+    }
+
+    .cal-day.today::after {
+      content: 'Today';
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      background: var(--g500);
+      color: white;
+      font-size: 0.55rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .cal-day.has-tasks {
+      border-color: var(--g300, #86efac);
+    }
+
+    .cal-day.start-day {
+      background: var(--g100);
+      border-color: var(--g600);
+    }
+
+    .cal-day-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gray600);
+      margin-bottom: 0.25rem;
+    }
+
+    .cal-day-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-dot {
+      font-size: 0.58rem;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* TIMELINE / LIST VIEW */
+    #calList {
+      display: none;
+    }
+
+    #calList.visible {
+      display: block;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.65rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--g200);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 1.25rem;
+      animation: fadein 0.4s ease;
+    }
+
+    @keyframes fadein {
+      from {
+        opacity: 0;
+        transform: translateX(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -1.65rem;
+      top: 0.8rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--g500);
+      border: 2.5px solid white;
+      box-shadow: 0 0 0 2px var(--g300, #86efac);
+    }
+
+    .tl-dot.today-dot {
+      background: var(--g700);
+      box-shadow: 0 0 0 2px var(--g500), 0 0 0 4px var(--g200);
+    }
+
+    .tl-dot.past-dot {
+      background: var(--gray400);
+    }
+
+    .tl-card {
+      background: white;
+      border: 1.5px solid var(--g200);
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+    }
+
+    .tl-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateX(3px);
+    }
+
+    .tl-card.today-card {
+      border-color: var(--g500);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.15);
+    }
+
+    .tl-card.past-card {
+      opacity: 0.65;
+    }
+
+    .tl-hdr {
+      padding: 0.65rem 1rem;
+      background: var(--g50);
+      border-bottom: 1px solid var(--g100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tl-date {
+      font-weight: 700;
+      color: var(--g700);
+      font-size: 0.88rem;
+    }
+
+    .tl-day-num {
+      font-size: 0.72rem;
+      color: var(--gray600);
+    }
+
+    .tl-badge {
+      padding: 0.2rem 0.65rem;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .tl-badge.today {
+      background: var(--g500);
+      color: white;
+    }
+
+    .tl-badge.upcoming {
+      background: var(--blue);
+      color: white;
+    }
+
+    .tl-badge.past {
+      background: var(--gray200);
+      color: var(--gray600);
+    }
+
+    .tl-tasks {
+      padding: 0.65rem 1rem;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--gray100);
+    }
+
+    .task-item:last-child {
+      border-bottom: none;
+    }
+
+    .task-plant-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-plant-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--g700);
+      margin-bottom: 0.15rem;
+    }
+
+    .task-action {
+      font-size: 0.85rem;
+      color: var(--gray800);
+      font-weight: 500;
+    }
+
+    .task-type-badge {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    .task-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--gray200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .task-check.done {
+      background: var(--g500);
+      border-color: var(--g500);
+      color: white;
+    }
+
+    .task-check:hover:not(.done) {
+      border-color: var(--g400);
+    }
+
+    /* NOTIFICATION PANEL */
+    .notif-panel {
+      background: white;
+      border: 1.5px solid var(--g200);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .notif-panel h3 {
+      font-weight: 700;
+      color: var(--g700);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .notif-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem;
+      background: var(--g50);
+      border-radius: 9px;
+      border-left: 3px solid var(--g500);
+    }
+
+    .notif-item.urgent {
+      background: #fef2f2;
+      border-left-color: var(--red);
+    }
+
+    .notif-item.warn {
+      background: #fff7ed;
+      border-left-color: var(--orange);
+    }
+
+    .ni-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .ni-content {
+      flex: 1;
+    }
+
+    .ni-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gray800);
+    }
+
+    .ni-sub {
+      font-size: 0.72rem;
+      color: var(--gray600);
+    }
+
+    .ni-time {
+      font-size: 0.7rem;
+      color: var(--gray400);
+      white-space: nowrap;
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1.5px solid var(--g200);
+      border-radius: 11px;
+      padding: 0.9rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--g700);
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--gray600);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    /* PLANT SUMMARY CARDS */
+    .plant-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .psum-card {
+      background: white;
+      border: 1.5px solid var(--g200);
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .psum-hdr {
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .psum-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .psum-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--gray800);
+    }
+
+    .psum-harvest {
+      font-size: 0.72rem;
+      color: var(--gray600);
+    }
+
+    .psum-prog {
+      padding: 0.5rem 1rem 0.75rem;
+    }
+
+    .prog-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--gray600);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .prog-bar {
+      height: 6px;
+      background: var(--g100);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: var(--g500);
+      border-radius: 3px;
+      transition: width 0.6s ease;
+    }
+
+    .psum-next {
+      padding: 0.5rem 1rem 0.75rem;
+      background: var(--g50);
+      border-top: 1px solid var(--g100);
+    }
+
+    .psum-next-label {
+      font-size: 0.68rem;
+      color: var(--g600);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 0.2rem;
+    }
+
+    .psum-next-task {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray800);
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .empty-state .emi {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .empty-state h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--g700);
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+      color: var(--gray600);
+      font-size: 0.9rem;
+      max-width: 380px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .empty-state a {
+      background: var(--g600);
+      color: white;
+      text-decoration: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .empty-state a:hover {
+      background: var(--g700);
+      transform: translateY(-1px);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.visible {
+      display: flex;
+    }
+
+    .day-modal {
+      background: white;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      animation: slideup 0.3s ease;
+    }
+
+    @keyframes slideup {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dm-hdr {
+      background: var(--g700);
+      color: white;
+      padding: 1.2rem 1.35rem;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dm-hdr h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+    }
+
+    .dm-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dm-close:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .dm-body {
+      padding: 1.1rem;
+    }
+
+    .dm-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .dm-task {
+      padding: 0.75rem;
+      background: var(--g50);
+      border: 1px solid var(--g200);
+      border-radius: 10px;
+    }
+
+    .dmt-plant {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .dmt-icon {
+      font-size: 1.2rem;
+    }
+
+    .dmt-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--g700);
+    }
+
+    .dmt-action {
+      font-size: 0.9rem;
+      color: var(--gray800);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .dmt-tip {
+      font-size: 0.78rem;
+      color: var(--gray600);
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--g800);
+      color: rgba(255, 255, 255, 0.65);
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.82rem;
+      margin-top: 2rem;
+    }
+
+    footer span {
+      color: var(--g400);
+    }
+
+    footer a {
+      color: var(--g400);
+      text-decoration: none;
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--g700);
+      color: white;
+      padding: 0.65rem 1.4rem;
+      border-radius: 28px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media(max-width:768px) {
+      .cal-controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cal-days {
+        grid-template-columns: repeat(7, 1fr);
+      }
+
+      .cal-day {
+        min-height: 55px;
+      }
+
+      nav a span {
+        display: none;
+      }
+    }
+
+    @media(max-width:500px) {
+      .plant-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="navbar.css">
 </head>
+
 <body>
 
-<header>
-  <div class="logo">🌿 <span>Terra</span>Sun</div>
-  <nav>
-    <a href="terrace-sunlight-analysis.html">🏠 <span>Analyzer</span></a>
-    <a href="plant-care-calendar.html" class="active">📅 <span>Care Calendar</span></a>
-    <a href="terracemarket.html">🛒 <span>Market</span></a>
-  </nav>
-</header>
+  <div style="height:72px"></div>
 
-<!-- NOTIFICATION PERMISSION BAR -->
-<div class="notif-bar" id="notifBar">
-  <div class="notif-bar-left">
-    <div class="notif-icon">🔔</div>
-    <div class="notif-text">
-      <h4>Enable Daily Reminders</h4>
-      <p>Get notified every morning — exactly what to do for each plant today</p>
+  <!-- NOTIFICATION PERMISSION BAR -->
+  <div class="notif-bar" id="notifBar">
+    <div class="notif-bar-left">
+      <div class="notif-icon">🔔</div>
+      <div class="notif-text">
+        <h4>Enable Daily Reminders</h4>
+        <p>Get notified every morning — exactly what to do for each plant today</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+      <span class="notif-status" id="notifStatus">Notifications: Not enabled</span>
+      <button class="notif-btn" onclick="enableNotifications()">🔔 Enable Reminders</button>
     </div>
   </div>
-  <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-    <span class="notif-status" id="notifStatus">Notifications: Not enabled</span>
-    <button class="notif-btn" onclick="enableNotifications()">🔔 Enable Reminders</button>
-  </div>
-</div>
 
-<!-- HERO -->
-<div class="cal-hero">
-  <h1>📅 Plant Care Calendar</h1>
-  <p>Your personalized day-by-day guide for every plant you selected</p>
-  <span class="terrace-label" id="terraceLabel">Loading...</span>
-</div>
-
-<main class="container">
-
-  <!-- EMPTY STATE (shown when no plants) -->
-  <div class="empty-state hidden" id="emptyState">
-    <span class="emi">🌱</span>
-    <h3>No Plants Selected Yet</h3>
-    <p>Go back to the Terrace Analyzer, select your plants, then come here to get your personalized care calendar.</p>
-    <a href="terrace-sunlight-analysis.html">← Back to Analyzer</a>
+  <!-- HERO -->
+  <div class="cal-hero">
+    <h1>📅 Plant Care Calendar</h1>
+    <p>Your personalized day-by-day guide for every plant you selected</p>
+    <span class="terrace-label" id="terraceLabel">Loading...</span>
   </div>
 
-  <!-- CALENDAR CONTENT (shown when plants exist) -->
-  <div id="calContent">
+  <main class="container">
 
-    <!-- CONTROLS -->
-    <div class="cal-controls">
-      <h2>🗓 My Care Calendar</h2>
-      <div class="ctrl-right">
-        <a href="terrace-sunlight-analysis.html" class="back-btn">← Edit Plants</a>
-        <div class="date-picker-wrap">
-          <label>📅 Start Date:</label>
-          <input type="date" id="startDate" onchange="regenerate()">
-        </div>
-        <div class="view-toggle">
-          <button class="view-btn active" id="vCalendar" onclick="setView('calendar')">📅 Calendar</button>
-          <button class="view-btn" id="vList" onclick="setView('list')">📋 Timeline</button>
+    <!-- EMPTY STATE (shown when no plants) -->
+    <div class="empty-state hidden" id="emptyState">
+      <span class="emi">🌱</span>
+      <h3>No Plants Selected Yet</h3>
+      <p>Go back to the Terrace Analyzer, select your plants, then come here to get your personalized care calendar.</p>
+      <a href="terrce_analysis.html">← Back to Analyzer</a>
+    </div>
+
+    <!-- CALENDAR CONTENT (shown when plants exist) -->
+    <div id="calContent">
+
+      <!-- CONTROLS -->
+      <div class="cal-controls">
+        <h2>🗓 My Care Calendar</h2>
+        <div class="ctrl-right">
+          <a href="terrce_analysis.html" class="back-btn">← Edit Plants</a>
+          <div class="date-picker-wrap">
+            <label>📅 Start Date:</label>
+            <input type="date" id="startDate" onchange="regenerate()">
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" id="vCalendar" onclick="setView('calendar')">📅 Calendar</button>
+            <button class="view-btn" id="vList" onclick="setView('list')">📋 Timeline</button>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- PLANT FILTER PILLS -->
-    <div class="plant-pills" id="plantPills"></div>
+      <!-- PLANT FILTER PILLS -->
+      <div class="plant-pills" id="plantPills"></div>
 
-    <!-- TODAY'S NOTIFICATIONS -->
-    <div class="notif-panel" id="notifPanel">
-      <h3>🔔 Today's Reminders</h3>
-      <div class="notif-list" id="notifList"></div>
-    </div>
-
-    <!-- STATS ROW -->
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-num" id="statPlants">0</div><div class="stat-label">Plants Growing</div></div>
-      <div class="stat-card"><div class="stat-num" id="statTasks">0</div><div class="stat-label">Total Tasks</div></div>
-      <div class="stat-card"><div class="stat-num" id="statDone">0</div><div class="stat-label">Tasks Done ✓</div></div>
-      <div class="stat-card"><div class="stat-num" id="statDays">0</div><div class="stat-label">Days Running</div></div>
-    </div>
-
-    <!-- PLANT SUMMARY CARDS -->
-    <div class="plant-summary-grid" id="plantSummaryGrid"></div>
-
-    <!-- CALENDAR GRID -->
-    <div id="calGrid" class="visible">
-      <div class="month-nav">
-        <button class="mnav-btn" onclick="changeMonth(-1)">‹</button>
-        <h3 id="monthLabel"></h3>
-        <button class="mnav-btn" onclick="changeMonth(1)">›</button>
+      <!-- TODAY'S NOTIFICATIONS -->
+      <div class="notif-panel" id="notifPanel">
+        <h3>🔔 Today's Reminders</h3>
+        <div class="notif-list" id="notifList"></div>
       </div>
-      <div class="cal-weekdays">
-        <div class="cal-weekday">Sun</div><div class="cal-weekday">Mon</div><div class="cal-weekday">Tue</div>
-        <div class="cal-weekday">Wed</div><div class="cal-weekday">Thu</div><div class="cal-weekday">Fri</div><div class="cal-weekday">Sat</div>
+
+      <!-- STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="statPlants">0</div>
+          <div class="stat-label">Plants Growing</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statTasks">0</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statDone">0</div>
+          <div class="stat-label">Tasks Done ✓</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statDays">0</div>
+          <div class="stat-label">Days Running</div>
+        </div>
       </div>
-      <div class="cal-days" id="calDays"></div>
-    </div>
 
-    <!-- TIMELINE LIST -->
-    <div id="calList">
-      <div class="timeline" id="timeline"></div>
-    </div>
+      <!-- PLANT SUMMARY CARDS -->
+      <div class="plant-summary-grid" id="plantSummaryGrid"></div>
 
+      <!-- CALENDAR GRID -->
+      <div id="calGrid" class="visible">
+        <div class="month-nav">
+          <button class="mnav-btn" onclick="changeMonth(-1)">‹</button>
+          <h3 id="monthLabel"></h3>
+          <button class="mnav-btn" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <div class="cal-weekday">Sun</div>
+          <div class="cal-weekday">Mon</div>
+          <div class="cal-weekday">Tue</div>
+          <div class="cal-weekday">Wed</div>
+          <div class="cal-weekday">Thu</div>
+          <div class="cal-weekday">Fri</div>
+          <div class="cal-weekday">Sat</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+
+      <!-- TIMELINE LIST -->
+      <div id="calList">
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- DAY DETAIL MODAL -->
+  <div class="modal-overlay" id="dayModal">
+    <div class="day-modal">
+      <div class="dm-hdr">
+        <h3 id="dmTitle">Tasks for this day</h3>
+        <button class="dm-close" onclick="closeDayModal()">✕</button>
+      </div>
+      <div class="dm-body">
+        <div class="dm-tasks" id="dmTasks"></div>
+      </div>
+    </div>
   </div>
-</main>
 
-<!-- DAY DETAIL MODAL -->
-<div class="modal-overlay" id="dayModal">
-  <div class="day-modal">
-    <div class="dm-hdr">
-      <h3 id="dmTitle">Tasks for this day</h3>
-      <button class="dm-close" onclick="closeDayModal()">✕</button>
-    </div>
-    <div class="dm-body">
-      <div class="dm-tasks" id="dmTasks"></div>
-    </div>
-  </div>
-</div>
+  <div id="toast"></div>
 
-<div id="toast"></div>
+  <footer>
+    🌿 TerraSun &nbsp;|&nbsp; <span>Tamil Nadu Terrace Farming</span> &nbsp;|&nbsp;
+    <a href="terrce_analysis.html"> Analyzer</a> &nbsp;|&nbsp;
+    <a href="terracemarket.html">🛒 Market</a>
+  </footer>
 
-<footer>
-  🌿 TerraSun &nbsp;|&nbsp; <span>Tamil Nadu Terrace Farming</span> &nbsp;|&nbsp;
-  <a href="terrace-sunlight-analysis.html">🏠 Analyzer</a> &nbsp;|&nbsp;
-  <a href="terracemarket.html">🛒 Market</a>
-</footer>
+  <script>
+    /* ================================================================
+       PLANT CARE TASK DATA
+       Each plant has care tasks mapped to day numbers from planting.
+       ================================================================ */
+    const CARE_SCHEDULE = {
+      "Tomato": {
+        icon: "🍅", color: "#ef4444", harvest: "60–90 days", tasks: {
+          1: { action: "Fill 12–15 inch pot with compost+soil mix. Plant seedling deep.", type: "🌱 Planting", tip: "Morning planting is best in Tamil Nadu" },
+          3: { action: "Water gently at base. Check soil moisture.", type: "💧 Watering", tip: "Avoid wetting leaves" },
+          7: { action: "First growth check. Ensure 6+ hours direct sunlight.", type: "☀ Sunlight Check" },
+          10: { action: "Water if top 2cm soil is dry. Add thin layer of mulch.", type: "💧 Watering" },
+          14: { action: "Seedling established. Apply first dose of NPK fertilizer (5:10:5).", type: "🌿 Fertilize", tip: "Dilute fertilizer in water, apply at base" },
+          20: { action: "Stake plant with bamboo stick. Tie loosely.", type: "🔧 Support" },
+          21: { action: "Water deeply. Check for aphids or whiteflies.", type: "💧 Watering + Pest Check" },
+          28: { action: "Second fertilizer dose. Pinch suckers for better yield.", type: "🌿 Fertilize" },
+          30: { action: "Major check: leaves, stem, soil. Spray neem oil if pests visible.", type: "🔍 Health Check" },
+          42: { action: "Fertilize third time. First flower buds may appear!", type: "🌸 Milestone" },
+          45: { action: "Flowers open. Gently shake plant to aid pollination.", type: "🌸 Pollinate", tip: "Do this in the morning" },
+          56: { action: "Small tomatoes visible. Stop pinching, let plant focus on fruit.", type: "🍅 Fruit Set" },
+          60: { action: "Check fruit colour. Green→light green→red = ready to harvest!", type: "🌾 Harvest Check" },
+          70: { action: "Regular harvest every 2–3 days. Fertilize lightly.", type: "🌾 Harvest", tip: "Harvest when fully red for best taste" },
+          90: { action: "Final harvest. Compost old plant. Pot ready for new crop.", type: "🏁 End of Season" },
+        }
+      },
+      "Chilli": {
+        icon: "🌶️", color: "#dc2626", harvest: "70–100 days", tasks: {
+          1: { action: "Soak seeds in water for 6 hours. Sow 0.5cm deep in seedling tray.", type: "🌱 Planting" },
+          7: { action: "First germination! Keep moist, do not overwater.", type: "🌱 Germination" },
+          14: { action: "Transplant strongest seedling to 10–12 inch pot.", type: "🔄 Transplant" },
+          21: { action: "First fertilizer application. Use balanced NPK.", type: "🌿 Fertilize" },
+          28: { action: "Water every 2 days. Check for spider mites.", type: "💧 Watering" },
+          35: { action: "Pinch main growing tip to encourage bushy growth.", type: "✂ Pruning" },
+          42: { action: "Second fertilizer. Plant should be 20–25cm tall.", type: "🌿 Fertilize" },
+          50: { action: "Flowers appear! Reduce nitrogen, increase phosphorus.", type: "🌸 Milestone" },
+          60: { action: "Small chillies visible. Full sun essential now.", type: "🌶 Fruit Set" },
+          70: { action: "Harvest green chillies now OR wait for red at 90 days.", type: "🌾 Harvest" },
+          90: { action: "Red chillies ready. Harvest entire batch.", type: "🌾 Full Harvest" },
+        }
+      },
+      "Brinjal": {
+        icon: "🍆", color: "#7c3aed", harvest: "65–85 days", tasks: {
+          1: { action: "Plant seedling in 12–15 inch pot with rich compost.", type: "🌱 Planting" },
+          7: { action: "Water at base every 2–3 days. Full sun required.", type: "💧 Watering" },
+          14: { action: "First fertilizer (NPK balanced).", type: "🌿 Fertilize" },
+          21: { action: "Stake plant. Check for fruit borers.", type: "🔧 Support" },
+          35: { action: "Second fertilizer. Flowers forming.", type: "🌿 Fertilize" },
+          45: { action: "Purple flowers bloom. Hand pollinate gently.", type: "🌸 Pollinate" },
+          55: { action: "Small brinjals visible. Water consistently.", type: "🍆 Fruit Set" },
+          65: { action: "Harvest when firm and glossy. Don't let overripe.", type: "🌾 Harvest" },
+        }
+      },
+      "Lady Finger (Okra)": {
+        icon: "🌿", color: "#16a34a", harvest: "50–60 days", tasks: {
+          1: { action: "Direct sow 2 seeds per pot, 2cm deep. Water gently.", type: "🌱 Planting" },
+          7: { action: "Seeds germinate. Remove weaker seedling.", type: "🌱 Germination" },
+          20: { action: "Thin to 1 plant. First fertilizer.", type: "🌿 Fertilize" },
+          30: { action: "Yellow flowers appear. Hot weather helps!", type: "🌸 Milestone" },
+          45: { action: "First pods ready. Harvest when 8–10cm long.", type: "🌾 Harvest", tip: "Harvest every 2 days to keep producing" },
+          55: { action: "Peak harvest period. Fertilize to extend production.", type: "🌾 Harvest + Fertilize" },
+        }
+      },
+      "Bitter Gourd": {
+        icon: "🥒", color: "#15803d", harvest: "55–65 days", tasks: {
+          1: { action: "Sow 2 seeds 3cm deep. Setup trellis/net immediately.", type: "🌱 Planting" },
+          7: { action: "Germination. Water daily in summer heat.", type: "💧 Watering" },
+          14: { action: "Train vine onto trellis. Tie gently.", type: "🔧 Trellis Training" },
+          25: { action: "Male flowers appear first. Train horizontally.", type: "🌸 Flowering" },
+          35: { action: "Female flowers with tiny gourd appear. Hand pollinate.", type: "🌸 Pollinate" },
+          50: { action: "First harvest: pick when light green and firm.", type: "🌾 Harvest" },
+          60: { action: "Peak production. Fertilize every 10 days.", type: "🌾 Harvest + Fertilize" },
+        }
+      },
+      "Mint (Pudhina)": {
+        icon: "🌿", color: "#059669", harvest: "30–40 days", tasks: {
+          1: { action: "Plant stem cutting (10cm) in moist soil. Half buried.", type: "🌱 Planting" },
+          3: { action: "Daily watering. Keep soil moist but not waterlogged.", type: "💧 Watering" },
+          7: { action: "New white roots forming. First tiny leaves appear.", type: "🌱 Root Formation" },
+          14: { action: "Multiple new leaves. Apply liquid fertilizer.", type: "🌿 Fertilize" },
+          25: { action: "Harvest outer leaves. Never remove more than 1/3.", type: "🌾 First Harvest", tip: "Cut above a leaf node for regrowth" },
+          30: { action: "Full harvest possible. Keep harvesting to prevent bolting.", type: "🌾 Regular Harvest" },
+          35: { action: "Apply fertilizer. Mint will regrow quickly.", type: "🌿 Fertilize + Harvest" },
+        }
+      },
+      "Coriander (Kothamalli)": {
+        icon: "🌱", color: "#65a30d", harvest: "25–30 days", tasks: {
+          1: { action: "Lightly crush seeds, sow densely. Cover with 0.5cm soil.", type: "🌱 Sowing" },
+          5: { action: "First sprouts appear. Keep soil moist.", type: "🌱 Germination" },
+          12: { action: "Thin seedlings to 3cm apart. Water gently.", type: "✂ Thinning" },
+          18: { action: "Apply diluted liquid fertilizer.", type: "🌿 Fertilize" },
+          22: { action: "Leaves ready. Harvest outer leaves first.", type: "🌾 First Harvest" },
+          28: { action: "Full harvest. Let some bolt for coriander seeds.", type: "🌾 Full Harvest" },
+        }
+      },
+      "Spinach (Pasalai Keerai)": {
+        icon: "🥬", color: "#16a34a", harvest: "30–45 days", tasks: {
+          1: { action: "Sow seeds 1cm deep in rows. Keep soil cool with shade.", type: "🌱 Sowing" },
+          7: { action: "Germination. Water every 2 days.", type: "💧 Watering" },
+          14: { action: "Thin to 5cm spacing. Apply fertilizer.", type: "✂ Thin + Fertilize" },
+          25: { action: "Leaves ready. Harvest outer leaves, leave center.", type: "🌾 First Harvest" },
+          35: { action: "Continue harvesting. Second fertilizer.", type: "🌾 Harvest + Fertilize" },
+          45: { action: "Final harvest before plant bolts.", type: "🌾 Final Harvest" },
+        }
+      },
+      "Fenugreek (Vendhaya Keerai)": {
+        icon: "🌿", color: "#ca8a04", harvest: "20–30 days", tasks: {
+          1: { action: "Soak seeds overnight. Broadcast sow densely.", type: "🌱 Sowing" },
+          2: { action: "First watering. Keep in morning sun.", type: "💧 Watering" },
+          5: { action: "Dense germination. Water every 2 days.", type: "🌱 Germination" },
+          12: { action: "Microgreen harvest possible now!", type: "🌾 Microgreen Harvest" },
+          20: { action: "Full leaf harvest. Cut above soil level.", type: "🌾 Full Harvest" },
+          25: { action: "Regrowth begins. Apply light fertilizer.", type: "🌿 Regrowth Fertilize" },
+        }
+      },
+      "Curry Leaves": {
+        icon: "🍃", color: "#16a34a", harvest: "Perennial", tasks: {
+          1: { action: "Plant sapling in 12 inch pot. Partial shade first.", type: "🌱 Planting" },
+          14: { action: "First fertilizer. Iron sulfate helps green color.", type: "🌿 Fertilize" },
+          30: { action: "Iron supplement application. Check for scale insects.", type: "🌿 Iron Dose" },
+          45: { action: "Move to full sun gradually.", type: "☀ Sun Training" },
+          60: { action: "First harvest: pluck leaflets from lower branches.", type: "🌾 First Harvest" },
+          90: { action: "Prune to encourage bushy growth. Fertilize.", type: "✂ Prune + Fertilize" },
+        }
+      },
+      "Aloe Vera": {
+        icon: "🌵", color: "#0891b2", harvest: "6–12 months", tasks: {
+          1: { action: "Plant offset (pup) in well-draining sandy soil.", type: "🌱 Planting" },
+          14: { action: "First watering (delay 2 weeks after planting).", type: "💧 First Water" },
+          30: { action: "Monthly watering. Check for root rot.", type: "💧 Monthly Water" },
+          60: { action: "Fertilize lightly. New pups may appear.", type: "🌿 Light Fertilize" },
+          90: { action: "Check root health. Separate any large pups.", type: "🌱 Pup Separation" },
+          180: { action: "Gel leaves are mature. Harvest outer leaves only.", type: "🌾 Gel Harvest" },
+        }
+      },
+      "Turmeric": {
+        icon: "🟡", color: "#d97706", harvest: "8–10 months", tasks: {
+          1: { action: "Plant rhizome (finger) 5cm deep in rich soil.", type: "🌱 Planting" },
+          21: { action: "First green shoot appears. Begin regular watering.", type: "🌱 First Sprout" },
+          45: { action: "Leaves emerge fully. Mulch heavily.", type: "🌿 Mulching" },
+          90: { action: "Regular watering every 3 days. Monthly fertilizer.", type: "💧 Regular Care" },
+          180: { action: "Reduce watering. Leaves yellowing = almost ready.", type: "🌾 Pre-harvest" },
+          270: { action: "Harvest! Dig up carefully. Cure rhizomes in sun.", type: "🌾 Full Harvest" },
+        }
+      },
+      "Beans": {
+        icon: "🫘", color: "#7c3aed", harvest: "45–65 days", tasks: {
+          1: { action: "Sow beans 3cm deep directly in pot.", type: "🌱 Sowing" },
+          7: { action: "Germination. Water regularly.", type: "🌱 Germination" },
+          14: { action: "Stake climbing varieties. Fertilize.", type: "🔧 Staking" },
+          25: { action: "White/purple flowers appear.", type: "🌸 Flowering" },
+          35: { action: "Pods forming. Reduce nitrogen fertilizer.", type: "🫘 Pod Set" },
+          45: { action: "Harvest pods before seeds fill out fully.", type: "🌾 First Harvest" },
+          55: { action: "Regular harvest every 2 days.", type: "🌾 Harvest" },
+        }
+      },
+      "Beetroot": {
+        icon: "🫐", color: "#be185d", harvest: "55–70 days", tasks: {
+          1: { action: "Sow seeds 2cm deep, 5cm apart. Thin later.", type: "🌱 Sowing" },
+          7: { action: "Germination. Keep moist.", type: "🌱 Germination" },
+          14: { action: "Thin to 8cm spacing. Apply fertilizer.", type: "✂ Thin + Fertilize" },
+          30: { action: "Root swelling visible. Regular watering essential.", type: "💧 Regular Water" },
+          45: { action: "Check root size (golf ball = getting close!).", type: "🔍 Root Check" },
+          60: { action: "Harvest! Twist tops, don't cut — prevents bleeding.", type: "🌾 Harvest" },
+        }
+      },
+      "Money Plant": {
+        icon: "💚", color: "#16a34a", harvest: "Perennial", tasks: {
+          1: { action: "Plant stem cutting with 2+ nodes in pot or water.", type: "🌱 Planting" },
+          7: { action: "New root hairs forming. Keep in indirect light.", type: "🌱 Root Growth" },
+          14: { action: "New tiny leaf emerging. First fertilizer.", type: "🌿 First Leaf" },
+          30: { action: "Monthly balanced fertilizer. Wipe leaves with damp cloth.", type: "🌿 Monthly Care" },
+          45: { action: "Train vines on a support or let trail down.", type: "🔧 Training" },
+          60: { action: "Repot if roots circling pot bottom.", type: "🔧 Repotting Check" },
+        }
+      },
+      "Snake Plant": {
+        icon: "🐍", color: "#374151", harvest: "Perennial", tasks: {
+          1: { action: "Plant offset in well-draining soil. Bright indirect light.", type: "🌱 Planting" },
+          14: { action: "First watering (very drought tolerant).", type: "💧 First Water" },
+          30: { action: "Wipe leaves with soft damp cloth.", type: "🧹 Leaf Cleaning" },
+          60: { action: "Apply balanced fertilizer (very diluted).", type: "🌿 Fertilize" },
+          90: { action: "Check for new pups around base.", type: "🌱 Pup Check" },
+          180: { action: "Repot or separate pups if needed.", type: "🔧 Repot/Separate" },
+        }
+      },
+      "Peace Lily": {
+        icon: "⚪", color: "#6b7280", harvest: "Perennial", tasks: {
+          1: { action: "Plant in indirect light spot. Rich moist soil.", type: "🌱 Planting" },
+          7: { action: "Water when top 2cm soil feels dry.", type: "💧 Watering" },
+          14: { action: "Monthly fertilizer starts. Mist leaves daily.", type: "🌿 Fertilize + Mist" },
+          30: { action: "White spathe/flower may appear. Keep in shade.", type: "🌸 Flowering" },
+          60: { action: "Annual repotting check. Divide if needed.", type: "🔧 Repotting" },
+        }
+      },
+      "Areca Palm": {
+        icon: "🌴", color: "#15803d", harvest: "Perennial", tasks: {
+          1: { action: "Plant with full root ball intact. Large pot needed.", type: "🌱 Planting" },
+          7: { action: "Morning misting on fronds. Water at base.", type: "💧 Watering" },
+          14: { action: "Balanced liquid fertilizer.", type: "🌿 Fertilize" },
+          30: { action: "Trim brown tips with scissors. Check for scale.", type: "✂ Trimming" },
+          90: { action: "Repot if roots coming out drainage holes.", type: "🔧 Repot Check" },
+        }
+      },
+      "Fern": {
+        icon: "🌿", color: "#166534", harvest: "Perennial", tasks: {
+          1: { action: "Plant in peat-based mix. Shade location.", type: "🌱 Planting" },
+          3: { action: "Daily misting essential. High humidity needed.", type: "💧 Daily Mist" },
+          7: { action: "Fronds unfurling. Keep consistently moist.", type: "🌱 Growth" },
+          14: { action: "Light fertilizer application.", type: "🌿 Fertilize" },
+          30: { action: "Remove dead brown fronds. Keep misting.", type: "✂ Dead Frond Removal" },
+        }
+      },
+      "ZZ Plant": {
+        icon: "🪴", color: "#525252", harvest: "Perennial", tasks: {
+          1: { action: "Plant rhizome in well-draining soil. Shade okay.", type: "🌱 Planting" },
+          21: { action: "First watering (very drought tolerant).", type: "💧 First Water" },
+          30: { action: "Excellent drainage check. No sitting water.", type: "🔍 Drainage Check" },
+          60: { action: "Diluted fertilizer application.", type: "🌿 Fertilize" },
+          90: { action: "New stems emerging from rhizome = healthy!", type: "🌱 New Growth" },
+        }
+      },
+      "Aglaonema": {
+        icon: "🌿", color: "#be185d", harvest: "Perennial", tasks: {
+          1: { action: "Plant in shade location with indirect light.", type: "🌱 Planting" },
+          7: { action: "Moderate watering. Do not overwater.", type: "💧 Watering" },
+          14: { action: "Monthly fertilizer starts.", type: "🌿 Fertilize" },
+          30: { action: "Wipe colorful leaves with damp cloth.", type: "🧹 Leaf Cleaning" },
+          60: { action: "Check for new shoots at base.", type: "🌱 New Shoots" },
+        }
+      },
+      "Philodendron": {
+        icon: "💚", color: "#166534", harvest: "Perennial", tasks: {
+          1: { action: "Plant cutting with node in indirect bright light.", type: "🌱 Planting" },
+          7: { action: "Keep moist. First roots forming.", type: "💧 Root Formation" },
+          14: { action: "New leaf unfurling. Begin monthly fertilizer.", type: "🌱 First New Leaf" },
+          30: { action: "Monthly fertilizer + mist leaves.", type: "🌿 Monthly Care" },
+          60: { action: "Train on support or let trail. Repot if needed.", type: "🔧 Training" },
+        }
+      },
+      "Hibiscus": {
+        icon: "🌺", color: "#dc2626", harvest: "Perennial", tasks: {
+          1: { action: "Plant in well-draining 12–15 inch pot. Full sun spot.", type: "🌱 Planting" },
+          7: { action: "Morning watering only. Avoid evening watering.", type: "💧 Watering" },
+          14: { action: "First fertilizer (high phosphorus).", type: "🌿 Fertilize" },
+          21: { action: "Neem oil spray to prevent pests.", type: "🌿 Pest Prevention" },
+          30: { action: "Deadhead spent blooms. New buds forming.", type: "🌸 Deadheading" },
+          45: { action: "Second fertilizer. Peak blooming season.", type: "🌿 Fertilize" },
+          60: { action: "Prune after bloom cycle for bushy regrowth.", type: "✂ Prune" },
+        }
+      },
+      "Rose": {
+        icon: "🌹", color: "#be185d", harvest: "Perennial", tasks: {
+          1: { action: "Plant with full root ball. Do not disturb roots.", type: "🌱 Planting" },
+          7: { action: "Deep morning watering. Avoid wetting flowers.", type: "💧 Watering" },
+          14: { action: "Neem oil spray. First fertilizer.", type: "🌿 Fertilize + Neem" },
+          21: { action: "Check for aphids. Remove by hand or spray.", type: "🔍 Pest Check" },
+          30: { action: "Prune dead/weak stems. Feed with rose fertilizer.", type: "✂ Prune" },
+          45: { action: "New buds forming. Increase watering frequency.", type: "🌸 Bud Formation" },
+          60: { action: "Beautiful blooms! Deadhead to encourage more.", type: "🌸 Harvest Blooms" },
+        }
+      },
+      "Sunflower": {
+        icon: "🌻", color: "#d97706", harvest: "70–100 days", tasks: {
+          1: { action: "Sow 2cm deep in full sun spot. Only 1 per large pot.", type: "🌱 Sowing" },
+          7: { action: "Germination. Do not disturb roots.", type: "🌱 Germination" },
+          20: { action: "Growing fast. Stake if variety is tall.", type: "🔧 Staking" },
+          35: { action: "Monthly fertilizer. Water deeply once a week.", type: "🌿 Fertilize" },
+          60: { action: "Giant bud forming! Face east for morning sun.", type: "🌸 Bud Stage" },
+          75: { action: "Full golden bloom! Pollinators will visit.", type: "🌻 Full Bloom" },
+          90: { action: "Seeds forming in head. Leave to mature.", type: "🌾 Seed Set" },
+          100: { action: "Harvest seed head when back turns brown.", type: "🌾 Seed Harvest" },
+        }
+      },
+      "Papaya": {
+        icon: "🍈", color: "#ea580c", harvest: "9–11 months", tasks: {
+          1: { action: "Plant seedling (female/hermaphrodite variety) in large 24 inch pot.", type: "🌱 Planting" },
+          30: { action: "First fertilizer. Full sun always.", type: "🌿 Fertilize" },
+          60: { action: "Water every 2–3 days. Avoid standing water.", type: "💧 Regular Water" },
+          90: { action: "Trunk thickening. Apply potassium fertilizer.", type: "🌿 Potassium Dose" },
+          150: { action: "Flowers appear at leaf axils. Exciting!", type: "🌸 Flowering" },
+          180: { action: "Small papayas visible. Thin to 3–4 per stem.", type: "🍈 Fruit Thinning" },
+          270: { action: "Harvest when yellow patches appear on skin.", type: "🌾 Harvest" },
+        }
+      },
+      "Lemon": {
+        icon: "🍋", color: "#ca8a04", harvest: "6–9 months", tasks: {
+          1: { action: "Plant grafted lemon sapling in 15–20 inch pot.", type: "🌱 Planting" },
+          14: { action: "First fertilizer (citrus specific). Full sun.", type: "🌿 Fertilize" },
+          30: { action: "Pest check (leaf miners). Neem oil spray.", type: "🔍 Pest Check" },
+          60: { action: "White fragrant flowers form.", type: "🌸 Flowering" },
+          90: { action: "Tiny lemons visible. Thin if overcrowded.", type: "🍋 Fruit Set" },
+          150: { action: "Fruits swelling. Regular deep watering.", type: "💧 Deep Water" },
+          200: { action: "Harvest when fully yellow and gives slightly to pressure.", type: "🌾 Harvest" },
+        }
+      },
+    };
 
-<script>
-/* ================================================================
-   PLANT CARE TASK DATA
-   Each plant has care tasks mapped to day numbers from planting.
-   ================================================================ */
-const CARE_SCHEDULE = {
-  "Tomato":{icon:"🍅",color:"#ef4444",harvest:"60–90 days",tasks:{
-    1:{action:"Fill 12–15 inch pot with compost+soil mix. Plant seedling deep.",type:"🌱 Planting",tip:"Morning planting is best in Tamil Nadu"},
-    3:{action:"Water gently at base. Check soil moisture.",type:"💧 Watering",tip:"Avoid wetting leaves"},
-    7:{action:"First growth check. Ensure 6+ hours direct sunlight.",type:"☀ Sunlight Check"},
-    10:{action:"Water if top 2cm soil is dry. Add thin layer of mulch.",type:"💧 Watering"},
-    14:{action:"Seedling established. Apply first dose of NPK fertilizer (5:10:5).",type:"🌿 Fertilize",tip:"Dilute fertilizer in water, apply at base"},
-    20:{action:"Stake plant with bamboo stick. Tie loosely.",type:"🔧 Support"},
-    21:{action:"Water deeply. Check for aphids or whiteflies.",type:"💧 Watering + Pest Check"},
-    28:{action:"Second fertilizer dose. Pinch suckers for better yield.",type:"🌿 Fertilize"},
-    30:{action:"Major check: leaves, stem, soil. Spray neem oil if pests visible.",type:"🔍 Health Check"},
-    42:{action:"Fertilize third time. First flower buds may appear!",type:"🌸 Milestone"},
-    45:{action:"Flowers open. Gently shake plant to aid pollination.",type:"🌸 Pollinate",tip:"Do this in the morning"},
-    56:{action:"Small tomatoes visible. Stop pinching, let plant focus on fruit.",type:"🍅 Fruit Set"},
-    60:{action:"Check fruit colour. Green→light green→red = ready to harvest!",type:"🌾 Harvest Check"},
-    70:{action:"Regular harvest every 2–3 days. Fertilize lightly.",type:"🌾 Harvest",tip:"Harvest when fully red for best taste"},
-    90:{action:"Final harvest. Compost old plant. Pot ready for new crop.",type:"🏁 End of Season"},
-  }},
-  "Chilli":{icon:"🌶️",color:"#dc2626",harvest:"70–100 days",tasks:{
-    1:{action:"Soak seeds in water for 6 hours. Sow 0.5cm deep in seedling tray.",type:"🌱 Planting"},
-    7:{action:"First germination! Keep moist, do not overwater.",type:"🌱 Germination"},
-    14:{action:"Transplant strongest seedling to 10–12 inch pot.",type:"🔄 Transplant"},
-    21:{action:"First fertilizer application. Use balanced NPK.",type:"🌿 Fertilize"},
-    28:{action:"Water every 2 days. Check for spider mites.",type:"💧 Watering"},
-    35:{action:"Pinch main growing tip to encourage bushy growth.",type:"✂ Pruning"},
-    42:{action:"Second fertilizer. Plant should be 20–25cm tall.",type:"🌿 Fertilize"},
-    50:{action:"Flowers appear! Reduce nitrogen, increase phosphorus.",type:"🌸 Milestone"},
-    60:{action:"Small chillies visible. Full sun essential now.",type:"🌶 Fruit Set"},
-    70:{action:"Harvest green chillies now OR wait for red at 90 days.",type:"🌾 Harvest"},
-    90:{action:"Red chillies ready. Harvest entire batch.",type:"🌾 Full Harvest"},
-  }},
-  "Brinjal":{icon:"🍆",color:"#7c3aed",harvest:"65–85 days",tasks:{
-    1:{action:"Plant seedling in 12–15 inch pot with rich compost.",type:"🌱 Planting"},
-    7:{action:"Water at base every 2–3 days. Full sun required.",type:"💧 Watering"},
-    14:{action:"First fertilizer (NPK balanced).",type:"🌿 Fertilize"},
-    21:{action:"Stake plant. Check for fruit borers.",type:"🔧 Support"},
-    35:{action:"Second fertilizer. Flowers forming.",type:"🌿 Fertilize"},
-    45:{action:"Purple flowers bloom. Hand pollinate gently.",type:"🌸 Pollinate"},
-    55:{action:"Small brinjals visible. Water consistently.",type:"🍆 Fruit Set"},
-    65:{action:"Harvest when firm and glossy. Don't let overripe.",type:"🌾 Harvest"},
-  }},
-  "Lady Finger (Okra)":{icon:"🌿",color:"#16a34a",harvest:"50–60 days",tasks:{
-    1:{action:"Direct sow 2 seeds per pot, 2cm deep. Water gently.",type:"🌱 Planting"},
-    7:{action:"Seeds germinate. Remove weaker seedling.",type:"🌱 Germination"},
-    20:{action:"Thin to 1 plant. First fertilizer.",type:"🌿 Fertilize"},
-    30:{action:"Yellow flowers appear. Hot weather helps!",type:"🌸 Milestone"},
-    45:{action:"First pods ready. Harvest when 8–10cm long.",type:"🌾 Harvest",tip:"Harvest every 2 days to keep producing"},
-    55:{action:"Peak harvest period. Fertilize to extend production.",type:"🌾 Harvest + Fertilize"},
-  }},
-  "Bitter Gourd":{icon:"🥒",color:"#15803d",harvest:"55–65 days",tasks:{
-    1:{action:"Sow 2 seeds 3cm deep. Setup trellis/net immediately.",type:"🌱 Planting"},
-    7:{action:"Germination. Water daily in summer heat.",type:"💧 Watering"},
-    14:{action:"Train vine onto trellis. Tie gently.",type:"🔧 Trellis Training"},
-    25:{action:"Male flowers appear first. Train horizontally.",type:"🌸 Flowering"},
-    35:{action:"Female flowers with tiny gourd appear. Hand pollinate.",type:"🌸 Pollinate"},
-    50:{action:"First harvest: pick when light green and firm.",type:"🌾 Harvest"},
-    60:{action:"Peak production. Fertilize every 10 days.",type:"🌾 Harvest + Fertilize"},
-  }},
-  "Mint (Pudhina)":{icon:"🌿",color:"#059669",harvest:"30–40 days",tasks:{
-    1:{action:"Plant stem cutting (10cm) in moist soil. Half buried.",type:"🌱 Planting"},
-    3:{action:"Daily watering. Keep soil moist but not waterlogged.",type:"💧 Watering"},
-    7:{action:"New white roots forming. First tiny leaves appear.",type:"🌱 Root Formation"},
-    14:{action:"Multiple new leaves. Apply liquid fertilizer.",type:"🌿 Fertilize"},
-    25:{action:"Harvest outer leaves. Never remove more than 1/3.",type:"🌾 First Harvest",tip:"Cut above a leaf node for regrowth"},
-    30:{action:"Full harvest possible. Keep harvesting to prevent bolting.",type:"🌾 Regular Harvest"},
-    35:{action:"Apply fertilizer. Mint will regrow quickly.",type:"🌿 Fertilize + Harvest"},
-  }},
-  "Coriander (Kothamalli)":{icon:"🌱",color:"#65a30d",harvest:"25–30 days",tasks:{
-    1:{action:"Lightly crush seeds, sow densely. Cover with 0.5cm soil.",type:"🌱 Sowing"},
-    5:{action:"First sprouts appear. Keep soil moist.",type:"🌱 Germination"},
-    12:{action:"Thin seedlings to 3cm apart. Water gently.",type:"✂ Thinning"},
-    18:{action:"Apply diluted liquid fertilizer.",type:"🌿 Fertilize"},
-    22:{action:"Leaves ready. Harvest outer leaves first.",type:"🌾 First Harvest"},
-    28:{action:"Full harvest. Let some bolt for coriander seeds.",type:"🌾 Full Harvest"},
-  }},
-  "Spinach (Pasalai Keerai)":{icon:"🥬",color:"#16a34a",harvest:"30–45 days",tasks:{
-    1:{action:"Sow seeds 1cm deep in rows. Keep soil cool with shade.",type:"🌱 Sowing"},
-    7:{action:"Germination. Water every 2 days.",type:"💧 Watering"},
-    14:{action:"Thin to 5cm spacing. Apply fertilizer.",type:"✂ Thin + Fertilize"},
-    25:{action:"Leaves ready. Harvest outer leaves, leave center.",type:"🌾 First Harvest"},
-    35:{action:"Continue harvesting. Second fertilizer.",type:"🌾 Harvest + Fertilize"},
-    45:{action:"Final harvest before plant bolts.",type:"🌾 Final Harvest"},
-  }},
-  "Fenugreek (Vendhaya Keerai)":{icon:"🌿",color:"#ca8a04",harvest:"20–30 days",tasks:{
-    1:{action:"Soak seeds overnight. Broadcast sow densely.",type:"🌱 Sowing"},
-    2:{action:"First watering. Keep in morning sun.",type:"💧 Watering"},
-    5:{action:"Dense germination. Water every 2 days.",type:"🌱 Germination"},
-    12:{action:"Microgreen harvest possible now!",type:"🌾 Microgreen Harvest"},
-    20:{action:"Full leaf harvest. Cut above soil level.",type:"🌾 Full Harvest"},
-    25:{action:"Regrowth begins. Apply light fertilizer.",type:"🌿 Regrowth Fertilize"},
-  }},
-  "Curry Leaves":{icon:"🍃",color:"#16a34a",harvest:"Perennial",tasks:{
-    1:{action:"Plant sapling in 12 inch pot. Partial shade first.",type:"🌱 Planting"},
-    14:{action:"First fertilizer. Iron sulfate helps green color.",type:"🌿 Fertilize"},
-    30:{action:"Iron supplement application. Check for scale insects.",type:"🌿 Iron Dose"},
-    45:{action:"Move to full sun gradually.",type:"☀ Sun Training"},
-    60:{action:"First harvest: pluck leaflets from lower branches.",type:"🌾 First Harvest"},
-    90:{action:"Prune to encourage bushy growth. Fertilize.",type:"✂ Prune + Fertilize"},
-  }},
-  "Aloe Vera":{icon:"🌵",color:"#0891b2",harvest:"6–12 months",tasks:{
-    1:{action:"Plant offset (pup) in well-draining sandy soil.",type:"🌱 Planting"},
-    14:{action:"First watering (delay 2 weeks after planting).",type:"💧 First Water"},
-    30:{action:"Monthly watering. Check for root rot.",type:"💧 Monthly Water"},
-    60:{action:"Fertilize lightly. New pups may appear.",type:"🌿 Light Fertilize"},
-    90:{action:"Check root health. Separate any large pups.",type:"🌱 Pup Separation"},
-    180:{action:"Gel leaves are mature. Harvest outer leaves only.",type:"🌾 Gel Harvest"},
-  }},
-  "Turmeric":{icon:"🟡",color:"#d97706",harvest:"8–10 months",tasks:{
-    1:{action:"Plant rhizome (finger) 5cm deep in rich soil.",type:"🌱 Planting"},
-    21:{action:"First green shoot appears. Begin regular watering.",type:"🌱 First Sprout"},
-    45:{action:"Leaves emerge fully. Mulch heavily.",type:"🌿 Mulching"},
-    90:{action:"Regular watering every 3 days. Monthly fertilizer.",type:"💧 Regular Care"},
-    180:{action:"Reduce watering. Leaves yellowing = almost ready.",type:"🌾 Pre-harvest"},
-    270:{action:"Harvest! Dig up carefully. Cure rhizomes in sun.",type:"🌾 Full Harvest"},
-  }},
-  "Beans":{icon:"🫘",color:"#7c3aed",harvest:"45–65 days",tasks:{
-    1:{action:"Sow beans 3cm deep directly in pot.",type:"🌱 Sowing"},
-    7:{action:"Germination. Water regularly.",type:"🌱 Germination"},
-    14:{action:"Stake climbing varieties. Fertilize.",type:"🔧 Staking"},
-    25:{action:"White/purple flowers appear.",type:"🌸 Flowering"},
-    35:{action:"Pods forming. Reduce nitrogen fertilizer.",type:"🫘 Pod Set"},
-    45:{action:"Harvest pods before seeds fill out fully.",type:"🌾 First Harvest"},
-    55:{action:"Regular harvest every 2 days.",type:"🌾 Harvest"},
-  }},
-  "Beetroot":{icon:"🫐",color:"#be185d",harvest:"55–70 days",tasks:{
-    1:{action:"Sow seeds 2cm deep, 5cm apart. Thin later.",type:"🌱 Sowing"},
-    7:{action:"Germination. Keep moist.",type:"🌱 Germination"},
-    14:{action:"Thin to 8cm spacing. Apply fertilizer.",type:"✂ Thin + Fertilize"},
-    30:{action:"Root swelling visible. Regular watering essential.",type:"💧 Regular Water"},
-    45:{action:"Check root size (golf ball = getting close!).",type:"🔍 Root Check"},
-    60:{action:"Harvest! Twist tops, don't cut — prevents bleeding.",type:"🌾 Harvest"},
-  }},
-  "Money Plant":{icon:"💚",color:"#16a34a",harvest:"Perennial",tasks:{
-    1:{action:"Plant stem cutting with 2+ nodes in pot or water.",type:"🌱 Planting"},
-    7:{action:"New root hairs forming. Keep in indirect light.",type:"🌱 Root Growth"},
-    14:{action:"New tiny leaf emerging. First fertilizer.",type:"🌿 First Leaf"},
-    30:{action:"Monthly balanced fertilizer. Wipe leaves with damp cloth.",type:"🌿 Monthly Care"},
-    45:{action:"Train vines on a support or let trail down.",type:"🔧 Training"},
-    60:{action:"Repot if roots circling pot bottom.",type:"🔧 Repotting Check"},
-  }},
-  "Snake Plant":{icon:"🐍",color:"#374151",harvest:"Perennial",tasks:{
-    1:{action:"Plant offset in well-draining soil. Bright indirect light.",type:"🌱 Planting"},
-    14:{action:"First watering (very drought tolerant).",type:"💧 First Water"},
-    30:{action:"Wipe leaves with soft damp cloth.",type:"🧹 Leaf Cleaning"},
-    60:{action:"Apply balanced fertilizer (very diluted).",type:"🌿 Fertilize"},
-    90:{action:"Check for new pups around base.",type:"🌱 Pup Check"},
-    180:{action:"Repot or separate pups if needed.",type:"🔧 Repot/Separate"},
-  }},
-  "Peace Lily":{icon:"⚪",color:"#6b7280",harvest:"Perennial",tasks:{
-    1:{action:"Plant in indirect light spot. Rich moist soil.",type:"🌱 Planting"},
-    7:{action:"Water when top 2cm soil feels dry.",type:"💧 Watering"},
-    14:{action:"Monthly fertilizer starts. Mist leaves daily.",type:"🌿 Fertilize + Mist"},
-    30:{action:"White spathe/flower may appear. Keep in shade.",type:"🌸 Flowering"},
-    60:{action:"Annual repotting check. Divide if needed.",type:"🔧 Repotting"},
-  }},
-  "Areca Palm":{icon:"🌴",color:"#15803d",harvest:"Perennial",tasks:{
-    1:{action:"Plant with full root ball intact. Large pot needed.",type:"🌱 Planting"},
-    7:{action:"Morning misting on fronds. Water at base.",type:"💧 Watering"},
-    14:{action:"Balanced liquid fertilizer.",type:"🌿 Fertilize"},
-    30:{action:"Trim brown tips with scissors. Check for scale.",type:"✂ Trimming"},
-    90:{action:"Repot if roots coming out drainage holes.",type:"🔧 Repot Check"},
-  }},
-  "Fern":{icon:"🌿",color:"#166534",harvest:"Perennial",tasks:{
-    1:{action:"Plant in peat-based mix. Shade location.",type:"🌱 Planting"},
-    3:{action:"Daily misting essential. High humidity needed.",type:"💧 Daily Mist"},
-    7:{action:"Fronds unfurling. Keep consistently moist.",type:"🌱 Growth"},
-    14:{action:"Light fertilizer application.",type:"🌿 Fertilize"},
-    30:{action:"Remove dead brown fronds. Keep misting.",type:"✂ Dead Frond Removal"},
-  }},
-  "ZZ Plant":{icon:"🪴",color:"#525252",harvest:"Perennial",tasks:{
-    1:{action:"Plant rhizome in well-draining soil. Shade okay.",type:"🌱 Planting"},
-    21:{action:"First watering (very drought tolerant).",type:"💧 First Water"},
-    30:{action:"Excellent drainage check. No sitting water.",type:"🔍 Drainage Check"},
-    60:{action:"Diluted fertilizer application.",type:"🌿 Fertilize"},
-    90:{action:"New stems emerging from rhizome = healthy!",type:"🌱 New Growth"},
-  }},
-  "Aglaonema":{icon:"🌿",color:"#be185d",harvest:"Perennial",tasks:{
-    1:{action:"Plant in shade location with indirect light.",type:"🌱 Planting"},
-    7:{action:"Moderate watering. Do not overwater.",type:"💧 Watering"},
-    14:{action:"Monthly fertilizer starts.",type:"🌿 Fertilize"},
-    30:{action:"Wipe colorful leaves with damp cloth.",type:"🧹 Leaf Cleaning"},
-    60:{action:"Check for new shoots at base.",type:"🌱 New Shoots"},
-  }},
-  "Philodendron":{icon:"💚",color:"#166534",harvest:"Perennial",tasks:{
-    1:{action:"Plant cutting with node in indirect bright light.",type:"🌱 Planting"},
-    7:{action:"Keep moist. First roots forming.",type:"💧 Root Formation"},
-    14:{action:"New leaf unfurling. Begin monthly fertilizer.",type:"🌱 First New Leaf"},
-    30:{action:"Monthly fertilizer + mist leaves.",type:"🌿 Monthly Care"},
-    60:{action:"Train on support or let trail. Repot if needed.",type:"🔧 Training"},
-  }},
-  "Hibiscus":{icon:"🌺",color:"#dc2626",harvest:"Perennial",tasks:{
-    1:{action:"Plant in well-draining 12–15 inch pot. Full sun spot.",type:"🌱 Planting"},
-    7:{action:"Morning watering only. Avoid evening watering.",type:"💧 Watering"},
-    14:{action:"First fertilizer (high phosphorus).",type:"🌿 Fertilize"},
-    21:{action:"Neem oil spray to prevent pests.",type:"🌿 Pest Prevention"},
-    30:{action:"Deadhead spent blooms. New buds forming.",type:"🌸 Deadheading"},
-    45:{action:"Second fertilizer. Peak blooming season.",type:"🌿 Fertilize"},
-    60:{action:"Prune after bloom cycle for bushy regrowth.",type:"✂ Prune"},
-  }},
-  "Rose":{icon:"🌹",color:"#be185d",harvest:"Perennial",tasks:{
-    1:{action:"Plant with full root ball. Do not disturb roots.",type:"🌱 Planting"},
-    7:{action:"Deep morning watering. Avoid wetting flowers.",type:"💧 Watering"},
-    14:{action:"Neem oil spray. First fertilizer.",type:"🌿 Fertilize + Neem"},
-    21:{action:"Check for aphids. Remove by hand or spray.",type:"🔍 Pest Check"},
-    30:{action:"Prune dead/weak stems. Feed with rose fertilizer.",type:"✂ Prune"},
-    45:{action:"New buds forming. Increase watering frequency.",type:"🌸 Bud Formation"},
-    60:{action:"Beautiful blooms! Deadhead to encourage more.",type:"🌸 Harvest Blooms"},
-  }},
-  "Sunflower":{icon:"🌻",color:"#d97706",harvest:"70–100 days",tasks:{
-    1:{action:"Sow 2cm deep in full sun spot. Only 1 per large pot.",type:"🌱 Sowing"},
-    7:{action:"Germination. Do not disturb roots.",type:"🌱 Germination"},
-    20:{action:"Growing fast. Stake if variety is tall.",type:"🔧 Staking"},
-    35:{action:"Monthly fertilizer. Water deeply once a week.",type:"🌿 Fertilize"},
-    60:{action:"Giant bud forming! Face east for morning sun.",type:"🌸 Bud Stage"},
-    75:{action:"Full golden bloom! Pollinators will visit.",type:"🌻 Full Bloom"},
-    90:{action:"Seeds forming in head. Leave to mature.",type:"🌾 Seed Set"},
-    100:{action:"Harvest seed head when back turns brown.",type:"🌾 Seed Harvest"},
-  }},
-  "Papaya":{icon:"🍈",color:"#ea580c",harvest:"9–11 months",tasks:{
-    1:{action:"Plant seedling (female/hermaphrodite variety) in large 24 inch pot.",type:"🌱 Planting"},
-    30:{action:"First fertilizer. Full sun always.",type:"🌿 Fertilize"},
-    60:{action:"Water every 2–3 days. Avoid standing water.",type:"💧 Regular Water"},
-    90:{action:"Trunk thickening. Apply potassium fertilizer.",type:"🌿 Potassium Dose"},
-    150:{action:"Flowers appear at leaf axils. Exciting!",type:"🌸 Flowering"},
-    180:{action:"Small papayas visible. Thin to 3–4 per stem.",type:"🍈 Fruit Thinning"},
-    270:{action:"Harvest when yellow patches appear on skin.",type:"🌾 Harvest"},
-  }},
-  "Lemon":{icon:"🍋",color:"#ca8a04",harvest:"6–9 months",tasks:{
-    1:{action:"Plant grafted lemon sapling in 15–20 inch pot.",type:"🌱 Planting"},
-    14:{action:"First fertilizer (citrus specific). Full sun.",type:"🌿 Fertilize"},
-    30:{action:"Pest check (leaf miners). Neem oil spray.",type:"🔍 Pest Check"},
-    60:{action:"White fragrant flowers form.",type:"🌸 Flowering"},
-    90:{action:"Tiny lemons visible. Thin if overcrowded.",type:"🍋 Fruit Set"},
-    150:{action:"Fruits swelling. Regular deep watering.",type:"💧 Deep Water"},
-    200:{action:"Harvest when fully yellow and gives slightly to pressure.",type:"🌾 Harvest"},
-  }},
-};
+    /* ================================================================ */
+    let selectedPlants = [];
+    let startDate = new Date();
+    let currentMonth = new Date();
+    let currentView = 'calendar';
+    let doneTasks = JSON.parse(localStorage.getItem('terraSunDone') || '{}');
+    let filteredPlant = 'all';
+    let notifEnabled = false;
 
-/* ================================================================ */
-let selectedPlants=[];
-let startDate=new Date();
-let currentMonth=new Date();
-let currentView='calendar';
-let doneTasks=JSON.parse(localStorage.getItem('terraSunDone')||'{}');
-let filteredPlant='all';
-let notifEnabled=false;
+    function init() {
+      const stored = localStorage.getItem('terraSunPlants');
+      const terrace = localStorage.getItem('terraSunTerrace') || 'My Terrace';
+      document.getElementById('terraceLabel').textContent = '🏡 ' + terrace;
 
-function init(){
-  const stored=localStorage.getItem('terraSunPlants');
-  const terrace=localStorage.getItem('terraSunTerrace')||'My Terrace';
-  document.getElementById('terraceLabel').textContent='🏡 '+terrace;
+      if (!stored || JSON.parse(stored).length === 0) {
+        document.getElementById('emptyState').classList.remove('hidden');
+        document.getElementById('calContent').classList.add('hidden');
+        return;
+      }
 
-  if(!stored||JSON.parse(stored).length===0){
-    document.getElementById('emptyState').classList.remove('hidden');
-    document.getElementById('calContent').classList.add('hidden');
-    return;
-  }
+      selectedPlants = JSON.parse(stored).filter(p => CARE_SCHEDULE[p]);
 
-  selectedPlants=JSON.parse(stored).filter(p=>CARE_SCHEDULE[p]);
+      if (selectedPlants.length === 0) {
+        document.getElementById('emptyState').classList.remove('hidden');
+        document.getElementById('calContent').classList.add('hidden');
+        return;
+      }
 
-  if(selectedPlants.length===0){
-    document.getElementById('emptyState').classList.remove('hidden');
-    document.getElementById('calContent').classList.add('hidden');
-    return;
-  }
+      // Set start date
+      const savedStart = localStorage.getItem('terraSunStartDate');
+      if (savedStart) { startDate = new Date(savedStart); }
+      else { startDate = new Date(); localStorage.setItem('terraSunStartDate', startDate.toISOString()); }
+      document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+      currentMonth = new Date(startDate);
 
-  // Set start date
-  const savedStart=localStorage.getItem('terraSunStartDate');
-  if(savedStart){startDate=new Date(savedStart);}
-  else{startDate=new Date(); localStorage.setItem('terraSunStartDate',startDate.toISOString());}
-  document.getElementById('startDate').value=startDate.toISOString().split('T')[0];
-  currentMonth=new Date(startDate);
+      buildPlantPills();
+      buildPlantSummaries();
+      buildTodayNotifications();
+      updateStats();
+      renderCalendar();
+      checkNotifPermission();
+    }
 
-  buildPlantPills();
-  buildPlantSummaries();
-  buildTodayNotifications();
-  updateStats();
-  renderCalendar();
-  checkNotifPermission();
-}
+    function buildPlantPills() {
+      const container = document.getElementById('plantPills');
+      container.innerHTML = '';
+      const allPill = document.createElement('button');
+      allPill.className = 'pill active'; allPill.textContent = '🌿 All Plants'; allPill.id = 'pill-all';
+      allPill.onclick = () => filterPlant('all');
+      container.appendChild(allPill);
+      selectedPlants.forEach(p => {
+        const d = CARE_SCHEDULE[p]; if (!d) return;
+        const pill = document.createElement('button');
+        pill.className = 'pill'; pill.textContent = d.icon + ' ' + p; pill.id = 'pill-' + p;
+        pill.onclick = () => filterPlant(p);
+        container.appendChild(pill);
+      });
+    }
 
-function buildPlantPills(){
-  const container=document.getElementById('plantPills');
-  container.innerHTML='';
-  const allPill=document.createElement('button');
-  allPill.className='pill active'; allPill.textContent='🌿 All Plants'; allPill.id='pill-all';
-  allPill.onclick=()=>filterPlant('all');
-  container.appendChild(allPill);
-  selectedPlants.forEach(p=>{
-    const d=CARE_SCHEDULE[p]; if(!d)return;
-    const pill=document.createElement('button');
-    pill.className='pill'; pill.textContent=d.icon+' '+p; pill.id='pill-'+p;
-    pill.onclick=()=>filterPlant(p);
-    container.appendChild(pill);
-  });
-}
+    function filterPlant(name) {
+      filteredPlant = name;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      document.getElementById('pill-' + name.replace(/\s+/g, '-').replace(/[()]/g, ''))?.classList.add('active') ||
+        document.getElementById('pill-all').classList.add('active');
+      if (name === 'all') document.getElementById('pill-all').classList.add('active');
+      renderCalendar();
+      if (currentView === 'list') renderTimeline();
+    }
 
-function filterPlant(name){
-  filteredPlant=name;
-  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
-  document.getElementById('pill-'+name.replace(/\s+/g,'-').replace(/[()]/g,''))?.classList.add('active') ||
-  document.getElementById('pill-all').classList.add('active');
-  if(name==='all') document.getElementById('pill-all').classList.add('active');
-  renderCalendar();
-  if(currentView==='list')renderTimeline();
-}
+    function buildPlantSummaries() {
+      const grid = document.getElementById('plantSummaryGrid');
+      grid.innerHTML = '';
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const start = new Date(startDate); start.setHours(0, 0, 0, 0);
+      const dayNum = Math.max(1, Math.floor((today - start) / (86400000)) + 1);
 
-function buildPlantSummaries(){
-  const grid=document.getElementById('plantSummaryGrid');
-  grid.innerHTML='';
-  const today=new Date(); today.setHours(0,0,0,0);
-  const start=new Date(startDate); start.setHours(0,0,0,0);
-  const dayNum=Math.max(1,Math.floor((today-start)/(86400000))+1);
+      selectedPlants.forEach(p => {
+        const d = CARE_SCHEDULE[p]; if (!d) return;
+        const days = Object.keys(d.tasks).map(Number);
+        const total = days.length;
+        const done = days.filter(day => { const key = p + '-' + day; return doneTasks[key]; }).length;
+        const progress = Math.round((done / total) * 100);
+        const nextDay = days.find(day => day >= dayNum && !doneTasks[p + '-' + day]);
+        const nextTask = nextDay ? d.tasks[nextDay] : null;
 
-  selectedPlants.forEach(p=>{
-    const d=CARE_SCHEDULE[p]; if(!d)return;
-    const days=Object.keys(d.tasks).map(Number);
-    const total=days.length;
-    const done=days.filter(day=>{const key=p+'-'+day;return doneTasks[key];}).length;
-    const progress=Math.round((done/total)*100);
-    const nextDay=days.find(day=>day>=dayNum&&!doneTasks[p+'-'+day]);
-    const nextTask=nextDay?d.tasks[nextDay]:null;
-
-    const card=document.createElement('div'); card.className='psum-card';
-    card.innerHTML=`
+        const card = document.createElement('div'); card.className = 'psum-card';
+        card.innerHTML = `
       <div class="psum-hdr">
         <div class="psum-icon" style="background:${d.color}22">${d.icon}</div>
         <div><div class="psum-name">${p}</div><div class="psum-harvest">🌾 ${d.harvest}</div></div>
@@ -692,300 +1621,302 @@ function buildPlantSummaries(){
       </div>
       <div class="psum-next">
         <div class="psum-next-label">Next Task</div>
-        <div class="psum-next-task">${nextTask?'Day '+nextDay+': '+nextTask.action.substring(0,60)+'...':(done===total?'✅ All tasks complete!':'No upcoming tasks')}</div>
+        <div class="psum-next-task">${nextTask ? 'Day ' + nextDay + ': ' + nextTask.action.substring(0, 60) + '...' : (done === total ? '✅ All tasks complete!' : 'No upcoming tasks')}</div>
       </div>`;
-    grid.appendChild(card);
-  });
-}
-
-function buildTodayNotifications(){
-  const list=document.getElementById('notifList');
-  list.innerHTML='';
-  const today=new Date(); today.setHours(0,0,0,0);
-  const start=new Date(startDate); start.setHours(0,0,0,0);
-  const dayNum=Math.max(1,Math.floor((today-start)/86400000)+1);
-  const items=[];
-
-  selectedPlants.forEach(p=>{
-    const d=CARE_SCHEDULE[p]; if(!d)return;
-    if(d.tasks[dayNum]&&!doneTasks[p+'-'+dayNum]){
-      items.push({plant:p,icon:d.icon,task:d.tasks[dayNum],day:dayNum,color:d.color});
+        grid.appendChild(card);
+      });
     }
-    // Tomorrow
-    if(d.tasks[dayNum+1]){
-      items.push({plant:p,icon:d.icon,task:d.tasks[dayNum+1],day:dayNum+1,color:d.color,tomorrow:true});
-    }
-  });
 
-  if(items.length===0){
-    list.innerHTML='<div class="notif-item"><span class="ni-icon">✅</span><div class="ni-content"><div class="ni-title">No tasks today! Relax and enjoy your garden.</div><div class="ni-sub">Check tomorrow\'s reminders below</div></div></div>';
-    return;
-  }
+    function buildTodayNotifications() {
+      const list = document.getElementById('notifList');
+      list.innerHTML = '';
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const start = new Date(startDate); start.setHours(0, 0, 0, 0);
+      const dayNum = Math.max(1, Math.floor((today - start) / 86400000) + 1);
+      const items = [];
 
-  items.forEach(item=>{
-    const ni=document.createElement('div');
-    ni.className='notif-item'+(item.tomorrow?' warn':'');
-    ni.innerHTML=`
+      selectedPlants.forEach(p => {
+        const d = CARE_SCHEDULE[p]; if (!d) return;
+        if (d.tasks[dayNum] && !doneTasks[p + '-' + dayNum]) {
+          items.push({ plant: p, icon: d.icon, task: d.tasks[dayNum], day: dayNum, color: d.color });
+        }
+        // Tomorrow
+        if (d.tasks[dayNum + 1]) {
+          items.push({ plant: p, icon: d.icon, task: d.tasks[dayNum + 1], day: dayNum + 1, color: d.color, tomorrow: true });
+        }
+      });
+
+      if (items.length === 0) {
+        list.innerHTML = '<div class="notif-item"><span class="ni-icon">✅</span><div class="ni-content"><div class="ni-title">No tasks today! Relax and enjoy your garden.</div><div class="ni-sub">Check tomorrow\'s reminders below</div></div></div>';
+        return;
+      }
+
+      items.forEach(item => {
+        const ni = document.createElement('div');
+        ni.className = 'notif-item' + (item.tomorrow ? ' warn' : '');
+        ni.innerHTML = `
       <span class="ni-icon">${item.icon}</span>
       <div class="ni-content">
         <div class="ni-title">${item.plant} — ${item.task.type}</div>
-        <div class="ni-sub">${item.task.action.substring(0,80)}${item.task.action.length>80?'...':''}</div>
+        <div class="ni-sub">${item.task.action.substring(0, 80)}${item.task.action.length > 80 ? '...' : ''}</div>
       </div>
-      <span class="ni-time">${item.tomorrow?'Tomorrow':'Today'}</span>`;
-    list.appendChild(ni);
-  });
-}
+      <span class="ni-time">${item.tomorrow ? 'Tomorrow' : 'Today'}</span>`;
+        list.appendChild(ni);
+      });
+    }
 
-function updateStats(){
-  document.getElementById('statPlants').textContent=selectedPlants.length;
-  let total=0,done=0;
-  selectedPlants.forEach(p=>{
-    const d=CARE_SCHEDULE[p]; if(!d)return;
-    const days=Object.keys(d.tasks).map(Number);
-    total+=days.length;
-    done+=days.filter(day=>doneTasks[p+'-'+day]).length;
-  });
-  document.getElementById('statTasks').textContent=total;
-  document.getElementById('statDone').textContent=done;
-  const today=new Date(); today.setHours(0,0,0,0);
-  const start=new Date(startDate); start.setHours(0,0,0,0);
-  document.getElementById('statDays').textContent=Math.max(1,Math.floor((today-start)/86400000)+1);
-}
+    function updateStats() {
+      document.getElementById('statPlants').textContent = selectedPlants.length;
+      let total = 0, done = 0;
+      selectedPlants.forEach(p => {
+        const d = CARE_SCHEDULE[p]; if (!d) return;
+        const days = Object.keys(d.tasks).map(Number);
+        total += days.length;
+        done += days.filter(day => doneTasks[p + '-' + day]).length;
+      });
+      document.getElementById('statTasks').textContent = total;
+      document.getElementById('statDone').textContent = done;
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const start = new Date(startDate); start.setHours(0, 0, 0, 0);
+      document.getElementById('statDays').textContent = Math.max(1, Math.floor((today - start) / 86400000) + 1);
+    }
 
-/* CALENDAR */
-function renderCalendar(){
-  const label=document.getElementById('monthLabel');
-  const container=document.getElementById('calDays');
-  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  label.textContent=months[currentMonth.getMonth()]+' '+currentMonth.getFullYear();
-  container.innerHTML='';
+    /* CALENDAR */
+    function renderCalendar() {
+      const label = document.getElementById('monthLabel');
+      const container = document.getElementById('calDays');
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      label.textContent = months[currentMonth.getMonth()] + ' ' + currentMonth.getFullYear();
+      container.innerHTML = '';
 
-  const year=currentMonth.getFullYear(), month=currentMonth.getMonth();
-  const firstDay=new Date(year,month,1).getDay();
-  const daysInMonth=new Date(year,month+1,0).getDate();
-  const today=new Date(); today.setHours(0,0,0,0);
-  const start=new Date(startDate); start.setHours(0,0,0,0);
+      const year = currentMonth.getFullYear(), month = currentMonth.getMonth();
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const start = new Date(startDate); start.setHours(0, 0, 0, 0);
 
-  for(let i=0;i<firstDay;i++){
-    const e=document.createElement('div'); e.className='cal-day empty'; container.appendChild(e);
-  }
+      for (let i = 0; i < firstDay; i++) {
+        const e = document.createElement('div'); e.className = 'cal-day empty'; container.appendChild(e);
+      }
 
-  for(let d=1;d<=daysInMonth;d++){
-    const date=new Date(year,month,d); date.setHours(0,0,0,0);
-    const dayNum=Math.floor((date-start)/86400000)+1;
-    const isToday=date.getTime()===today.getTime();
-    const isStart=date.getTime()===start.getTime();
-    const el=document.createElement('div');
-    el.className='cal-day'+(isToday?' today':'')+(isStart?' start-day':'');
+      for (let d = 1; d <= daysInMonth; d++) {
+        const date = new Date(year, month, d); date.setHours(0, 0, 0, 0);
+        const dayNum = Math.floor((date - start) / 86400000) + 1;
+        const isToday = date.getTime() === today.getTime();
+        const isStart = date.getTime() === start.getTime();
+        const el = document.createElement('div');
+        el.className = 'cal-day' + (isToday ? ' today' : '') + (isStart ? ' start-day' : '');
 
-    // Collect tasks for this date
-    const tasks=[];
-    selectedPlants.forEach(p=>{
-      if(filteredPlant!=='all'&&filteredPlant!==p)return;
-      const sch=CARE_SCHEDULE[p]; if(!sch||!sch.tasks[dayNum])return;
-      tasks.push({plant:p,task:sch.tasks[dayNum],icon:sch.icon,color:sch.color,key:p+'-'+dayNum});
-    });
+        // Collect tasks for this date
+        const tasks = [];
+        selectedPlants.forEach(p => {
+          if (filteredPlant !== 'all' && filteredPlant !== p) return;
+          const sch = CARE_SCHEDULE[p]; if (!sch || !sch.tasks[dayNum]) return;
+          tasks.push({ plant: p, task: sch.tasks[dayNum], icon: sch.icon, color: sch.color, key: p + '-' + dayNum });
+        });
 
-    if(tasks.length>0)el.classList.add('has-tasks');
-    const taskDots=tasks.slice(0,3).map(t=>
-      `<div class="task-dot" style="background:${t.color}22;color:${t.color}">${t.icon} ${t.task.type.replace(/[🌱💧🌿✂🔧🌸🌾🔍🏁🎉]/g,'').trim().substring(0,12)}</div>`
-    ).join('');
+        if (tasks.length > 0) el.classList.add('has-tasks');
+        const taskDots = tasks.slice(0, 3).map(t =>
+          `<div class="task-dot" style="background:${t.color}22;color:${t.color}">${t.icon} ${t.task.type.replace(/[🌱💧🌿✂🔧🌸🌾🔍🏁🎉]/g, '').trim().substring(0, 12)}</div>`
+        ).join('');
 
-    el.innerHTML=`<div class="cal-day-num">${d}</div><div class="cal-day-tasks">${taskDots}${tasks.length>3?`<div class="task-dot" style="background:var(--gray100);color:var(--gray600)">+${tasks.length-3} more</div>`:''}</div>`;
-    if(tasks.length>0)el.onclick=()=>openDayModal(date,dayNum,tasks);
-    container.appendChild(el);
-  }
-}
+        el.innerHTML = `<div class="cal-day-num">${d}</div><div class="cal-day-tasks">${taskDots}${tasks.length > 3 ? `<div class="task-dot" style="background:var(--gray100);color:var(--gray600)">+${tasks.length - 3} more</div>` : ''}</div>`;
+        if (tasks.length > 0) el.onclick = () => openDayModal(date, dayNum, tasks);
+        container.appendChild(el);
+      }
+    }
 
-function changeMonth(dir){
-  currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+dir,1);
-  renderCalendar();
-}
+    function changeMonth(dir) {
+      currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + dir, 1);
+      renderCalendar();
+    }
 
-/* TIMELINE */
-function renderTimeline(){
-  const tl=document.getElementById('timeline'); tl.innerHTML='';
-  const today=new Date(); today.setHours(0,0,0,0);
-  const start=new Date(startDate); start.setHours(0,0,0,0);
-  const dayNum=Math.max(1,Math.floor((today-start)/86400000)+1);
+    /* TIMELINE */
+    function renderTimeline() {
+      const tl = document.getElementById('timeline'); tl.innerHTML = '';
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const start = new Date(startDate); start.setHours(0, 0, 0, 0);
+      const dayNum = Math.max(1, Math.floor((today - start) / 86400000) + 1);
 
-  // Collect all task days
-  const allDays={};
-  selectedPlants.forEach(p=>{
-    if(filteredPlant!=='all'&&filteredPlant!==p)return;
-    const d=CARE_SCHEDULE[p]; if(!d)return;
-    Object.keys(d.tasks).forEach(dn=>{
-      const dayN=parseInt(dn);
-      if(!allDays[dayN])allDays[dayN]=[];
-      allDays[dayN].push({plant:p,task:d.tasks[dayN],icon:d.icon,color:d.color,key:p+'-'+dn});
-    });
-  });
+      // Collect all task days
+      const allDays = {};
+      selectedPlants.forEach(p => {
+        if (filteredPlant !== 'all' && filteredPlant !== p) return;
+        const d = CARE_SCHEDULE[p]; if (!d) return;
+        Object.keys(d.tasks).forEach(dn => {
+          const dayN = parseInt(dn);
+          if (!allDays[dayN]) allDays[dayN] = [];
+          allDays[dayN].push({ plant: p, task: d.tasks[dayN], icon: d.icon, color: d.color, key: p + '-' + dn });
+        });
+      });
 
-  const sortedDays=Object.keys(allDays).map(Number).sort((a,b)=>a-b);
-  if(sortedDays.length===0){tl.innerHTML='<p style="color:var(--gray400);padding:2rem;text-align:center">No tasks found</p>';return;}
+      const sortedDays = Object.keys(allDays).map(Number).sort((a, b) => a - b);
+      if (sortedDays.length === 0) { tl.innerHTML = '<p style="color:var(--gray400);padding:2rem;text-align:center">No tasks found</p>'; return; }
 
-  sortedDays.forEach(dn=>{
-    const date=new Date(start.getTime()+(dn-1)*86400000);
-    const isToday=dn===dayNum;
-    const isPast=dn<dayNum;
-    const item=document.createElement('div'); item.className='tl-item';
-    const dot=document.createElement('div');
-    dot.className='tl-dot'+(isToday?' today-dot':isPast?' past-dot':'');
-    item.appendChild(dot);
+      sortedDays.forEach(dn => {
+        const date = new Date(start.getTime() + (dn - 1) * 86400000);
+        const isToday = dn === dayNum;
+        const isPast = dn < dayNum;
+        const item = document.createElement('div'); item.className = 'tl-item';
+        const dot = document.createElement('div');
+        dot.className = 'tl-dot' + (isToday ? ' today-dot' : isPast ? ' past-dot' : '');
+        item.appendChild(dot);
 
-    const dateStr=date.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
-    const badge=isToday?'today':isPast?'past':'upcoming';
-    const badgeText=isToday?'TODAY':isPast?'Done':'Upcoming';
+        const dateStr = date.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+        const badge = isToday ? 'today' : isPast ? 'past' : 'upcoming';
+        const badgeText = isToday ? 'TODAY' : isPast ? 'Done' : 'Upcoming';
 
-    const tasksHtml=allDays[dn].map(t=>{
-      const done=doneTasks[t.key];
-      const taskTypes={
-        '🌱':'#dcfce7','💧':'#dbeafe','🌿':'#fef3c7','✂':'#fce7f3',
-        '🔧':'#f3f4f6','🌸':'#fce7f3','🌾':'#fef9c3','🔍':'#ede9fe','🏁':'#f1f5f9'
-      };
-      const firstEmoji=t.task.type.match(/[\u{1F300}-\u{1F9FF}]/u)?.[0]||'🌿';
-      const bg=taskTypes[firstEmoji]||'#f0fdf4';
-      return `
+        const tasksHtml = allDays[dn].map(t => {
+          const done = doneTasks[t.key];
+          const taskTypes = {
+            '🌱': '#dcfce7', '💧': '#dbeafe', '🌿': '#fef3c7', '✂': '#fce7f3',
+            '🔧': '#f3f4f6', '🌸': '#fce7f3', '🌾': '#fef9c3', '🔍': '#ede9fe', '🏁': '#f1f5f9'
+          };
+          const firstEmoji = t.task.type.match(/[\u{1F300}-\u{1F9FF}]/u)?.[0] || '🌿';
+          const bg = taskTypes[firstEmoji] || '#f0fdf4';
+          return `
         <div class="task-item">
           <div class="task-plant-icon" style="background:${t.color}18">${t.icon}</div>
           <div class="task-content">
             <div class="task-plant-name">${t.plant}</div>
             <div class="task-action">${t.task.action}</div>
             <span class="task-type-badge" style="background:${bg};color:${t.color}">${t.task.type}</span>
-            ${t.task.tip?`<div style="font-size:0.72rem;color:var(--gray600);margin-top:3px;font-style:italic">💡 ${t.task.tip}</div>`:''}
+            ${t.task.tip ? `<div style="font-size:0.72rem;color:var(--gray600);margin-top:3px;font-style:italic">💡 ${t.task.tip}</div>` : ''}
           </div>
-          <div class="task-check ${done?'done':''}" onclick="toggleTask('${t.key}',this)" title="${done?'Mark undone':'Mark done'}">
-            ${done?'✓':''}
+          <div class="task-check ${done ? 'done' : ''}" onclick="toggleTask('${t.key}',this)" title="${done ? 'Mark undone' : 'Mark done'}">
+            ${done ? '✓' : ''}
           </div>
         </div>`;
-    }).join('');
+        }).join('');
 
-    const card=document.createElement('div');
-    card.className='tl-card'+(isToday?' today-card':isPast?' past-card':'');
-    card.innerHTML=`
+        const card = document.createElement('div');
+        card.className = 'tl-card' + (isToday ? ' today-card' : isPast ? ' past-card' : '');
+        card.innerHTML = `
       <div class="tl-hdr">
         <div><div class="tl-date">Day ${dn} — ${dateStr}</div></div>
         <span class="tl-badge ${badge}">${badgeText}</span>
       </div>
       <div class="tl-tasks">${tasksHtml}</div>`;
-    item.appendChild(card);
-    tl.appendChild(item);
-  });
-}
+        item.appendChild(card);
+        tl.appendChild(item);
+      });
+    }
 
-function toggleTask(key,el){
-  if(doneTasks[key]){delete doneTasks[key];el.classList.remove('done');el.textContent='';}
-  else{doneTasks[key]=true;el.classList.add('done');el.textContent='✓';showToast('✅ Task marked done!');}
-  localStorage.setItem('terraSunDone',JSON.stringify(doneTasks));
-  updateStats(); buildPlantSummaries();
-}
+    function toggleTask(key, el) {
+      if (doneTasks[key]) { delete doneTasks[key]; el.classList.remove('done'); el.textContent = ''; }
+      else { doneTasks[key] = true; el.classList.add('done'); el.textContent = '✓'; showToast('✅ Task marked done!'); }
+      localStorage.setItem('terraSunDone', JSON.stringify(doneTasks));
+      updateStats(); buildPlantSummaries();
+    }
 
-function setView(view){
-  currentView=view;
-  document.getElementById('calGrid').classList.toggle('visible',view==='calendar');
-  document.getElementById('calList').classList.toggle('visible',view==='list');
-  document.getElementById('vCalendar').classList.toggle('active',view==='calendar');
-  document.getElementById('vList').classList.toggle('active',view==='list');
-  if(view==='list')renderTimeline();
-  else renderCalendar();
-}
+    function setView(view) {
+      currentView = view;
+      document.getElementById('calGrid').classList.toggle('visible', view === 'calendar');
+      document.getElementById('calList').classList.toggle('visible', view === 'list');
+      document.getElementById('vCalendar').classList.toggle('active', view === 'calendar');
+      document.getElementById('vList').classList.toggle('active', view === 'list');
+      if (view === 'list') renderTimeline();
+      else renderCalendar();
+    }
 
-function openDayModal(date,dayNum,tasks){
-  const dateStr=date.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  document.getElementById('dmTitle').textContent='Day '+dayNum+' — '+dateStr;
-  const body=document.getElementById('dmTasks');
-  body.innerHTML=tasks.map(t=>`
+    function openDayModal(date, dayNum, tasks) {
+      const dateStr = date.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('dmTitle').textContent = 'Day ' + dayNum + ' — ' + dateStr;
+      const body = document.getElementById('dmTasks');
+      body.innerHTML = tasks.map(t => `
     <div class="dm-task">
       <div class="dmt-plant"><span class="dmt-icon">${t.icon}</span><span class="dmt-name">${t.plant}</span></div>
       <div class="dmt-action">${t.task.action}</div>
-      ${t.task.tip?`<div class="dmt-tip">💡 Tip: ${t.task.tip}</div>`:''}
+      ${t.task.tip ? `<div class="dmt-tip">💡 Tip: ${t.task.tip}</div>` : ''}
       <div style="margin-top:0.5rem">
         <span class="task-type-badge" style="background:${t.color}18;color:${t.color};padding:0.2rem 0.6rem;border-radius:8px;font-size:0.72rem;font-weight:700">${t.task.type}</span>
       </div>
     </div>`).join('');
-  document.getElementById('dayModal').classList.add('visible');
-}
-
-function closeDayModal(){document.getElementById('dayModal').classList.remove('visible');}
-document.getElementById('dayModal').addEventListener('click',e=>{if(e.target===document.getElementById('dayModal'))closeDayModal();});
-
-function regenerate(){
-  const val=document.getElementById('startDate').value;
-  if(!val)return;
-  startDate=new Date(val);
-  localStorage.setItem('terraSunStartDate',startDate.toISOString());
-  currentMonth=new Date(startDate);
-  doneTasks={};
-  localStorage.setItem('terraSunDone','{}');
-  buildPlantSummaries(); buildTodayNotifications(); updateStats();
-  if(currentView==='list')renderTimeline(); else renderCalendar();
-  showToast('📅 Calendar reset from '+val);
-}
-
-/* NOTIFICATIONS */
-function checkNotifPermission(){
-  if('Notification' in window&&Notification.permission==='granted'){
-    notifEnabled=true;
-    document.getElementById('notifStatus').textContent='✅ Reminders: Active';
-    scheduleNotification();
-  }
-}
-
-function enableNotifications(){
-  if(!('Notification' in window)){showToast('❌ Browser does not support notifications');return;}
-  Notification.requestPermission().then(perm=>{
-    if(perm==='granted'){
-      notifEnabled=true;
-      document.getElementById('notifStatus').textContent='✅ Reminders: Active';
-      showToast('✅ Daily reminders enabled!');
-      scheduleNotification();
-      // Show immediate test notification
-      new Notification('🌿 TerraSun — Plant Care Reminder',{
-        body:getTodayNotifText(),
-        icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌿</text></svg>'
-      });
-    } else {
-      showToast('⚠ Notification permission denied');
+      document.getElementById('dayModal').classList.add('visible');
     }
-  });
-}
 
-function getTodayNotifText(){
-  const today=new Date(); today.setHours(0,0,0,0);
-  const start=new Date(startDate); start.setHours(0,0,0,0);
-  const dayNum=Math.max(1,Math.floor((today-start)/86400000)+1);
-  const todayTasks=[];
-  selectedPlants.forEach(p=>{
-    const d=CARE_SCHEDULE[p]; if(!d)return;
-    if(d.tasks[dayNum])todayTasks.push(p+': '+d.tasks[dayNum].action.substring(0,40));
-  });
-  return todayTasks.length>0?todayTasks.slice(0,2).join(' | '):'Enjoy your garden today! 🌱';
-}
+    function closeDayModal() { document.getElementById('dayModal').classList.remove('visible'); }
+    document.getElementById('dayModal').addEventListener('click', e => { if (e.target === document.getElementById('dayModal')) closeDayModal(); });
 
-function scheduleNotification(){
-  // Schedule for 7 AM every day using setTimeout
-  const now=new Date();
-  const next7=new Date(now.getFullYear(),now.getMonth(),now.getDate(),7,0,0,0);
-  if(now>=next7)next7.setDate(next7.getDate()+1);
-  const msUntil=next7-now;
-  setTimeout(()=>{
-    if(notifEnabled&&Notification.permission==='granted'){
-      new Notification('🌿 Good Morning! Plant Care Today',{
-        body:getTodayNotifText(),
-        icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌿</text></svg>'
-      });
-      scheduleNotification();// schedule next day
+    function regenerate() {
+      const val = document.getElementById('startDate').value;
+      if (!val) return;
+      startDate = new Date(val);
+      localStorage.setItem('terraSunStartDate', startDate.toISOString());
+      currentMonth = new Date(startDate);
+      doneTasks = {};
+      localStorage.setItem('terraSunDone', '{}');
+      buildPlantSummaries(); buildTodayNotifications(); updateStats();
+      if (currentView === 'list') renderTimeline(); else renderCalendar();
+      showToast('📅 Calendar reset from ' + val);
     }
-  },msUntil);
-}
 
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),3000);
-}
+    /* NOTIFICATIONS */
+    function checkNotifPermission() {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        notifEnabled = true;
+        document.getElementById('notifStatus').textContent = '✅ Reminders: Active';
+        scheduleNotification();
+      }
+    }
 
-init();
-</script>
+    function enableNotifications() {
+      if (!('Notification' in window)) { showToast('❌ Browser does not support notifications'); return; }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          notifEnabled = true;
+          document.getElementById('notifStatus').textContent = '✅ Reminders: Active';
+          showToast('✅ Daily reminders enabled!');
+          scheduleNotification();
+          // Show immediate test notification
+          new Notification('🌿 TerraSun — Plant Care Reminder', {
+            body: getTodayNotifText(),
+            icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌿</text></svg>'
+          });
+        } else {
+          showToast('⚠ Notification permission denied');
+        }
+      });
+    }
+
+    function getTodayNotifText() {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const start = new Date(startDate); start.setHours(0, 0, 0, 0);
+      const dayNum = Math.max(1, Math.floor((today - start) / 86400000) + 1);
+      const todayTasks = [];
+      selectedPlants.forEach(p => {
+        const d = CARE_SCHEDULE[p]; if (!d) return;
+        if (d.tasks[dayNum]) todayTasks.push(p + ': ' + d.tasks[dayNum].action.substring(0, 40));
+      });
+      return todayTasks.length > 0 ? todayTasks.slice(0, 2).join(' | ') : 'Enjoy your garden today! 🌱';
+    }
+
+    function scheduleNotification() {
+      // Schedule for 7 AM every day using setTimeout
+      const now = new Date();
+      const next7 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 7, 0, 0, 0);
+      if (now >= next7) next7.setDate(next7.getDate() + 1);
+      const msUntil = next7 - now;
+      setTimeout(() => {
+        if (notifEnabled && Notification.permission === 'granted') {
+          new Notification('🌿 Good Morning! Plant Care Today', {
+            body: getTodayNotifText(),
+            icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🌿</text></svg>'
+          });
+          scheduleNotification();// schedule next day
+        }
+      }, msUntil);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    init();
+  </script>
+  <script src="navbar.js"></script>
 </body>
+
 </html>

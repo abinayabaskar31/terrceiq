@@ -1,65 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Smart Watering</title>
+    <title>Weather Smart Watering — TerraceIQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="navbar.css">
     <link rel="stylesheet" href="weather.css">
 </head>
+
 <body>
 
-<section class="weather-section">
+    <section class="weather-section" style="padding-top: 80px;">
 
-    <div class="weather-overlay"></div>
+        <div class="weather-overlay"></div>
 
-    <div class="weather-container">
-        <h2>🌦 Weather Smart Watering</h2>
+        <div class="weather-container">
+            <h2>🌦 Weather Smart Watering</h2>
 
-        <p class="subtitle">
-            Accurate real-time weather intelligence with optimized irrigation 
-            recommendations for smarter water management.
-        </p>
+            <p class="subtitle">
+                Accurate real-time weather intelligence with optimized irrigation
+                recommendations for smarter water management.
+            </p>
 
-        <div class="weather-box">
-            <input type="text" id="cityInput" placeholder="Enter your city">
-            <button onclick="getWeather()">Check Weather</button>
+            <div class="weather-box">
+                <input type="text" id="cityInput" placeholder="Enter your city">
+                <button onclick="getWeather()">Check Weather</button>
 
-            <!-- WEATHER RESULT AREA -->
-            <div class="weather-result" id="weatherResult">
+                <!-- WEATHER RESULT AREA -->
+                <div class="weather-result" id="weatherResult">
 
-                <!-- Sample Static Example (You can remove this later) -->
-                <div class="weather-card">
-                    <h4>City</h4>
-                    <p>Ooty</p>
-                </div>
+                    <!-- Sample Static Example (You can remove this later) -->
+                    <div class="weather-card">
+                        <h4>City</h4>
+                        <p>Ooty</p>
+                    </div>
 
-                <div class="weather-card">
-                    <h4>Temperature</h4>
-                    <p>12.32 °C</p>
-                </div>
+                    <div class="weather-card">
+                        <h4>Temperature</h4>
+                        <p>12.32 °C</p>
+                    </div>
 
-                <div class="weather-card">
-                    <h4>Humidity</h4>
-                    <p>74%</p>
-                </div>
+                    <div class="weather-card">
+                        <h4>Humidity</h4>
+                        <p>74%</p>
+                    </div>
 
-                <div class="weather-card">
-                    <h4>Condition</h4>
-                    <p>Clouds</p>
-                </div>
+                    <div class="weather-card">
+                        <h4>Condition</h4>
+                        <p>Clouds</p>
+                    </div>
 
-                <div class="weather-card advice-card">
-                    <h4>Smart Watering Advice</h4>
-                    <p>🌤 Cool weather. Light watering is enough</p>
+                    <div class="weather-card advice-card">
+                        <h4>Smart Watering Advice</h4>
+                        <p>🌤 Cool weather. Light watering is enough</p>
+                    </div>
+
                 </div>
 
             </div>
-
         </div>
-    </div>
 
-</section>
+    </section>
 
-<script src="script.js"></script>
+    <script src="navbar.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
